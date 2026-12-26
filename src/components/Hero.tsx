@@ -4,12 +4,14 @@ import {
   ArrowUpRight,
   Check,
   Copy,
+  Download,
   FileText,
   Github,
   Linkedin,
   Mail,
   X,
 } from "lucide-react";
+import { PROFILE } from "../data/portfolioData";
 import { usePortfolioEditor } from "../context/PortfolioEditorContext";
 import CyberGlobe from "./CyberGlobe";
 import LightBeamPill, { LightBeamButton } from "./LightBeamPill";
@@ -178,6 +180,36 @@ const Hero = () => {
             <br />
             <span>{state.hero.lastName}</span>
           </h1>
+          <p className="hero-positioning">
+            {PROFILE.homepageLead}
+          </p>
+          <div className="hero-cta-row">
+            <a
+              href={PROFILE.cvUrl}
+              download="Aditya_Ola_Cybersecurity_CV.pdf"
+              className="btn btn-primary btn-compact"
+              aria-label="Download Aditya Ola Cybersecurity CV (PDF)"
+            >
+              <Download size={14} aria-hidden="true" />
+              <span>Download CV</span>
+            </a>
+            <a href="#projects" className="btn btn-ghost btn-compact">
+              <span>Explore Projects</span>
+            </a>
+            <a
+              href={state.profile.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-ghost btn-compact"
+              aria-label="GitHub profile"
+            >
+              <Github size={14} aria-hidden="true" />
+              <span>GitHub</span>
+            </a>
+            <a href="#contact" className="btn btn-ghost btn-compact">
+              <span>Contact Me</span>
+            </a>
+          </div>
         </div>
 
         <div className="hero-role hero-enter hero-enter--delay">
@@ -200,7 +232,7 @@ const Hero = () => {
           <a
             href={state.profile.github}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             aria-label="GitHub profile"
             className="rail-icon-link"
           >
@@ -209,7 +241,7 @@ const Hero = () => {
           <a
             href={state.profile.linkedin}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             aria-label="LinkedIn profile"
             className="rail-icon-link"
           >
@@ -338,7 +370,7 @@ const Hero = () => {
                 <a
                   href={state.profile.github}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="btn btn-ghost btn-compact"
                 >
                   GitHub
@@ -347,7 +379,7 @@ const Hero = () => {
                 <a
                   href={state.profile.linkedin}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="btn btn-ghost btn-compact"
                 >
                   LinkedIn

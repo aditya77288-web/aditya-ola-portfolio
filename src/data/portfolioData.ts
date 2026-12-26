@@ -3,19 +3,23 @@ export const PROFILE = {
   firstName: "ADITYA",
   lastName: "OLA",
   initials: "AO",
-  tagline: "Cybersecurity | Security Engineering | Application Development",
-  homepageHeadline: "CYBERSECURITY ENTHUSIAST | SECURITY RESEARCH & APPLICATION DEVELOPMENT",
+  tagline: "Cybersecurity Graduate | SOC Operations | Application Security",
+  homepageHeadline: "Cybersecurity Graduate | SOC Operations | Application Security",
   homepageLead:
-    "Computer Science and IT graduate focused on cybersecurity, secure software development, security operations and practical application engineering.",
+    "Computer Science graduate focused on cybersecurity, security operations, threat detection, web application security, and defensive engineering.",
   purpose:
-    "A consolidated record of practical engineering work and cybersecurity learning, organised for academic review, professional opportunities and technical discussion.",
-  roles: ["SOC & THREATS", "APP SECURITY", "URL ANALYSIS"],
+    "A consolidated record of practical engineering work and cybersecurity learning, organised for junior security applications, SOC roles, and UK MSc Cyber Security review (September 2027 intake).",
+  roles: ["SOC OPERATIONS", "APP SECURITY", "THREAT DETECTION"],
   location: "Chirawa, Rajasthan, India",
   email: "adichoudhary18@gmail.com",
   github: "https://github.com/aditya77288-web",
   githubLabel: "github.com/aditya77288-web",
   linkedin: "https://www.linkedin.com/in/aditya-kumar-0b70b2446",
   linkedinLabel: "linkedin.com/in/aditya-kumar-0b70b2446",
+  cvUrl: "/cv/Aditya_Ola_Cybersecurity_CV.pdf",
+  ielts: "Overall Band 7.0",
+  academicObjective:
+    "Planning to pursue MSc Cyber Security in the United Kingdom — September 2027 intake.",
   summary:
     "I am a 2026 Computer Science and IT graduate from Chandigarh University, interested in developing a deeper understanding of cybersecurity and its practical applications. My technical interests span security operations, threat detection, network security, web application security, vulnerability assessment, incident response and security automation.",
   paragraphs: [
@@ -32,10 +36,10 @@ export const PROFILE = {
 };
 
 export const AT_A_GLANCE = [
-  { label: "Profile", value: "B.Tech, Computer Science & IT", detail: "Chandigarh University · 2022–2026" },
-  { label: "Projects", value: "3 completed projects", detail: "Full documentation & GitHub repos" },
-  { label: "Credentials", value: "7 certificates / recognitions", detail: "3 certs · 2 sims · 1 training · 1 award" },
-  { label: "Live Demos", value: "2 deployed applications", detail: "CyberGuard SOC & Fraud Link Detector" },
+  { label: "Profile", value: "B.Tech, Computer Science & IT", detail: "Chandigarh University · 2022–2026 · CGPA 6.67/10" },
+  { label: "English & Goal", value: "IELTS Overall Band 7.0", detail: "Planning UK MSc Cyber Security (Sept 2027)" },
+  { label: "Credentials", value: "7 Documented Records", detail: "3 certs · 2 sims · 1 training · 1 award" },
+  { label: "Live Demos", value: "2 Public Deployments", detail: "CyberGuard SOC & Fraud Link Detector" },
 ];
 
 export const PORTFOLIO_HIGHLIGHTS = [
@@ -62,9 +66,19 @@ export const TIMELINE: TimelineEntry[] = [
     title: "Bachelor of Technology (B.Tech), Computer Science & IT",
     institution: "Chandigarh University",
     detail:
-      "Core coursework in computer science, systems, networking, software development, and information security.",
+      "Core coursework in computer science, systems, networking, software development, and information security. Fresher preparing for entry-level cybersecurity and SOC Analyst L1 roles.",
     meta: "CGPA: 6.67 / 10",
     kind: "education",
+  },
+  {
+    period: "English",
+    title: "IELTS Academic — Overall Band 7.0",
+    institution: "International English Language Testing System",
+    detail:
+      "Planning to pursue MSc Cyber Security in the United Kingdom — September 2027 intake.",
+    meta: "Band 7.0",
+    note: "Future academic objective — admission applications planned for the September 2027 intake.",
+    kind: "language",
   },
   {
     period: "2 Years",
@@ -390,11 +404,11 @@ export const PROJECTS: ProjectItem[] = [
     number: "01",
     title: "CyberGuard SOC Lab",
     subtitle: "SOC Workflows, Threat Detection & Incident Management",
-    badge: "Completed · Sim + Live Path",
+    badge: "Completed · 134 Tests · Sim + Live Path",
     badgeTone: "simulation",
     schematicType: "soc",
     repoUrl: "https://github.com/aditya77288-web/cyberguard-soc-lab-portfolio",
-    liveUrl: "https://cyberguard-soc-lab-portfolio-git-main-aditya77288-3690.vercel.app",
+    liveUrl: "https://cyberguard-soc-lab-portfolio.vercel.app",
     demoGif: "/projects/cyberguard-demo.gif",
     media: [
       { src: "/projects/cyberguard-demo.gif", caption: "Live Testing Walkthrough (Animated GIF)", kind: "gif" },
@@ -432,7 +446,7 @@ export const PROJECTS: ProjectItem[] = [
     contribution:
       "Built ten connected application modules, analyst triage flows, deterministic Sigma-style evaluation, ATT&CK mapping, backup/schema validation and CSV formula-injection safeguards.",
     testingEvidence:
-      "Repository includes automated tests, TypeScript checks, production build workflows, an application threat model, and a reproducible analyst walkthrough following a synthetic PowerShell investigation from alert triage to incident reporting.",
+      "Latest documented test evidence: Repository README documents 134 automated tests across 12 test files (executed via tsx --test src/utils/*.test.ts src/server/*.test.ts using node:test), covering alert triage, Sigma logic, storage, Wazuh config validation, and Live SOC API security. Separate GitHub Actions CI runs automated tests, lint, and production build. A reproducible synthetic PowerShell walkthrough documents the simulated analyst workflow.",
     operatingModel:
       "Simulation Mode provides reproducible synthetic events, alerts and data sources. An optional Live SOC Mode integration path supports read-only access to a configured Wazuh Indexer through authenticated server-side endpoints when credentials are configured.",
     outcome:
@@ -445,11 +459,11 @@ export const PROJECTS: ProjectItem[] = [
     number: "02",
     title: "Fraud Link Detector",
     subtitle: "Suspicious URL Analysis, Domain Recon & Defensive Controls",
-    badge: "Completed · 361 CI Tests",
+    badge: "Completed · PR: 361 Tests",
     badgeTone: "indicator",
     schematicType: "url",
     repoUrl: "https://github.com/aditya77288-web/fraud-link-detector",
-    liveUrl: "https://fraud-link-detector-git-main-aditya77288-3690.vercel.app",
+    liveUrl: "https://fraud-link-detector-phi.vercel.app",
     demoGif: "/projects/fraud-demo.gif",
     media: [
       { src: "/projects/fraud-demo.gif", caption: "Live URL Analysis Walkthrough (Animated GIF)", kind: "gif" },
@@ -483,11 +497,11 @@ export const PROJECTS: ProjectItem[] = [
       "Redacts sensitive URL components and enforces request-rate, stream-size & image-magic-byte checks",
       "Optional adapters for Google Safe Browsing v5, URLhaus & PhishTank/community feeds",
     ],
-    tools: ["React 19", "TypeScript", "Vite", "Tailwind CSS", "Node.js", "Express 5", "Vercel"],
+    tools: ["React 19", "TypeScript", "Vite", "Tailwind CSS", "Node.js", "Express 4", "Vercel"],
     contribution:
       "Engineered browser-side heuristics, lookalike-domain checks, bounded DNS/RDAP lookups, SSRF & DNS-rebinding safeguards, sensitive URL redaction, threat-feed adapters and automated tests.",
     testingEvidence:
-      "Main-branch CI records 361 automated tests across 16 specifications (parsing, scoring, lookalike domains, DNS/RDAP, redirects, SSRF, screenshot validation, API correlation), plus TypeScript checks, build validation, dependency auditing, smoke tests, and a 60-URL safe evaluation dataset.",
+      "Latest documented test evidence: Final remediation PR documented 361/361 automated tests across 16 specifications plus 4 standalone defang tests (parsing, scoring, lookalike domains, DNS/RDAP, redirects, SSRF, screenshot validation, and API correlation). This historical PR count is distinct from latest main-branch GitHub Actions CI workflow status, which validates automated tests, TypeScript checks, and production build.",
     operatingModel:
       "Local URL analysis works without external API keys. External Safe Browsing lookups and cloud screenshots use server-side credentials when configured; unavailable or unconfigured providers are clearly communicated rather than treated as safe.",
     outcome:
@@ -539,7 +553,7 @@ export const PROJECTS: ProjectItem[] = [
     contribution:
       "Designed layered architecture, Evidence Vault integrity controls, gated retesting governance, server-authoritative CVSS v3.1 calculator, PDF/HTML report generator, and separate Python parameterised SQL comparison.",
     testingEvidence:
-      "Records 75 automated tests across 20 suites with zero failures, syntax/build checks, dependency auditing, Playwright + axe-core browser checks across 17 application states, and 15 genuine project captures.",
+      "Latest documented test evidence: Repository README documents 75 automated tests across 20 suites (75 passed, 0 failed via node:test), alongside Playwright + axe-core browser checks across 17 application states (0 violations) and 15 genuine project captures. Automated checks are distinct from manual screen-reader verification, which has not yet been performed.",
     operatingModel:
       "Intentionally loopback-first, personal, single-user local workspace keeping assessment records and evidence inside a controlled environment rather than multi-user remote hosting.",
     outcome:
@@ -571,7 +585,7 @@ export const EVIDENCE_MAP = [
   },
   {
     competency: "Testing & Quality",
-    evidence: "Fraud Link Detector: 361 tests / 16 specs · SentinelX: 75 tests / 20 suites · CyberGuard: repo test & build workflow",
+    evidence: "Latest documented evidence — CyberGuard: 134 tests / 12 files (README) · Fraud Link Detector: 361/361 tests / 16 specs + 4 defang tests (final remediation PR) · SentinelX: 75 tests / 20 suites (README)",
   },
   {
     competency: "Secure Design",

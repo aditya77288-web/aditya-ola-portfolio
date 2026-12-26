@@ -75,7 +75,7 @@ const Credentials = () => {
             </div>
             <span className="status-pill status-pill--info">
               <span className="status-pill-dot" aria-hidden="true" />
-              7 Verified Documents
+              7 Documented Credentials &amp; Recognition Records
             </span>
           </div>
           <blockquote className="research-quote">
@@ -132,8 +132,10 @@ const Credentials = () => {
                     <img
                       src={cert.imageUrl}
                       alt={`${cert.name} certificate from ${cert.issuer}`}
-                      loading="eager"
+                      loading="lazy"
                       decoding="async"
+                      width={1500}
+                      height={1060}
                       className="cert-media-img"
                     />
                     <span className="cert-media-hint" aria-hidden="true">
@@ -160,7 +162,7 @@ const Credentials = () => {
                     <a
                       href={cert.verifyUrl}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="cert-verify-link"
                     >
                       Fortinet Verification Portal
@@ -266,7 +268,7 @@ const Credentials = () => {
                   <a
                     href={lightboxCert.verifyUrl}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="btn btn-primary btn-compact"
                   >
                     Open Fortinet Verification Portal

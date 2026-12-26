@@ -140,6 +140,66 @@
   color: var(--text-primary);
 }
 
+.hero-positioning {
+  margin-top: 1rem;
+  max-width: 34ch;
+  font-size: clamp(0.88rem, 1.05vw, 0.98rem);
+  line-height: 1.56;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.hero-cta-row {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-width: 310px;
+}
+
+.hero-cta-row .btn-compact {
+  padding: 0.48rem 0.86rem;
+  font-size: 0.78rem;
+}
+
+.hero-cta-row .btn-ghost {
+  background: rgba(11, 12, 16, 0.78);
+}
+
+:root[data-theme="light"] .hero-cta-row .btn-ghost {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+@media (max-width: 1024px) {
+  .hero-stage {
+    height: auto;
+    min-height: 100svh;
+    max-height: none;
+  }
+
+  .hero-centerpiece {
+    opacity: 0.42 !important;
+  }
+
+  .hero-flanks {
+    padding-top: calc(var(--header-h) + 1.5rem);
+    padding-bottom: 5.5rem;
+    gap: 2.25rem;
+  }
+
+  .hero-intro {
+    max-width: 100%;
+  }
+
+  .hero-positioning {
+    max-width: 44ch;
+  }
+
+  .hero-cta-row {
+    max-width: 320px;
+  }
+}
+
 /* Right stacked kinetic role typography */
 .hero-role {
   align-self: center;

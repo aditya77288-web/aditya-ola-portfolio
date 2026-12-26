@@ -109,12 +109,20 @@ const About = () => {
                 <dd>{state.profile.institution}</dd>
               </div>
               <div>
-                <dt>Graduation</dt>
+                <dt>Duration</dt>
                 <dd className="mono-val">{state.profile.focusWindow}</dd>
               </div>
               <div>
                 <dt>CGPA</dt>
                 <dd className="mono-val">{state.profile.cgpa}</dd>
+              </div>
+              <div>
+                <dt>IELTS</dt>
+                <dd className="mono-val">{PROFILE.ielts}</dd>
+              </div>
+              <div>
+                <dt>Next Goal</dt>
+                <dd>MSc Cyber Security (UK · Sept 2027)</dd>
               </div>
             </dl>
           </div>
@@ -124,6 +132,7 @@ const About = () => {
           <div className="academic-header">
             <span className="section-kicker">Education &amp; Recognition</span>
             <h3 className="academic-title">Academic Record &amp; Service</h3>
+            <p className="academic-objective">{PROFILE.academicObjective}</p>
           </div>
 
           <div className="timeline-list">

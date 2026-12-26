@@ -59,7 +59,7 @@ function ProjectSchematic({ type }: { type: ProjectItem["schematicType"] }) {
           <span className="dot" />
           <span className="dot" />
           <span className="dot" />
-          <span className="schematic-label">fraud-link / 361-tests</span>
+          <span className="schematic-label">fraud-link / pr-361-tests</span>
         </div>
         <div className="url-pipeline">
           <div className="pipe-step">
@@ -77,7 +77,7 @@ function ProjectSchematic({ type }: { type: ProjectItem["schematicType"] }) {
             <strong>Intel Feeds</strong>
           </div>
         </div>
-        <div className="url-note">0–100 score · 361 CI tests / 16 specs</div>
+        <div className="url-note">0–100 score · PR: 361/361 tests / 16 specs</div>
       </div>
     );
   }
@@ -210,8 +210,10 @@ const Projects = () => {
                   <img
                     src={project.media.find((m) => m.kind === "image")!.src}
                     alt={`${project.title} interface preview`}
-                    loading="eager"
+                    loading="lazy"
                     decoding="async"
+                    width={1280}
+                    height={800}
                     className="project-preview-img"
                   />
                   {project.demoGif && (
@@ -251,7 +253,7 @@ const Projects = () => {
                   <a
                     href={project.repoUrl}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="icon-link"
                     aria-label={`${project.title} GitHub repository`}
                   >
@@ -264,7 +266,7 @@ const Projects = () => {
                     <a
                       href={project.liveUrl}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="icon-link icon-link--accent"
                       aria-label={`${project.title} live application`}
                     >
@@ -308,6 +310,8 @@ const Projects = () => {
                       alt={`${project.title} testing walkthrough GIF`}
                       loading="lazy"
                       decoding="async"
+                      width={1280}
+                      height={800}
                       className="demo-tile-img"
                     />
                     <span className="demo-tile-badge">
@@ -477,7 +481,7 @@ const Projects = () => {
                 <a
                   href={selected.repoUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="btn btn-primary btn-compact"
                 >
                   <Github size={15} aria-hidden="true" />
@@ -487,7 +491,7 @@ const Projects = () => {
                   <a
                     href={selected.liveUrl}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="btn btn-ghost btn-compact"
                   >
                     <ExternalLink size={14} aria-hidden="true" />
