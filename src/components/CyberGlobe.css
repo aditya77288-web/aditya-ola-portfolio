@@ -1,0 +1,31 @@
+.cyber-globe {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  mask-image: radial-gradient(circle at center, #000 66%, transparent 96%);
+  -webkit-mask-image: radial-gradient(circle at center, #000 66%, transparent 96%);
+}
+
+.cyber-globe canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.globe-fallback {
+  width: min(420px, 85vw);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+
+.globe-fallback-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 36px rgba(34, 211, 238, 0.25));
+}

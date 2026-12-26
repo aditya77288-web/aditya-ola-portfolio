@@ -1,0 +1,106 @@
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Core Palette — Style 02: Matte Black & Brushed Platinum Silver */
+  --bg-void: #060608;
+  --bg-deep: #0b0c10;
+  --bg-surface: rgba(20, 21, 26, 0.78);
+  --bg-surface-solid: rgba(14, 15, 19, 0.92);
+  --bg-surface-hover: rgba(28, 30, 36, 0.9);
+
+  /* Brushed platinum specular rims & dividers */
+  --border-subtle: rgba(220, 226, 234, 0.14);
+  --border-strong: rgba(220, 226, 234, 0.36);
+  --divider-line: rgba(184, 192, 204, 0.16);
+  --divider-strong: rgba(220, 226, 234, 0.34);
+  --glass-highlight: rgba(255, 255, 255, 0.16);
+  --glass-caustic: rgba(220, 226, 234, 0.08);
+  --glass-blur: blur(12px) saturate(120%);
+  --glass-blur-heavy: blur(18px) saturate(125%);
+  --glass-shadow:
+    0 20px 46px -22px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 var(--glass-caustic);
+
+  --text-primary: #f4f6f9;
+  --text-secondary: #c8cfd8;
+  --text-muted: #8e97a6;
+
+  --accent-electric: #b8c0cc;
+  --accent-cyan: #dce2ea;
+  --accent-indigo: #9aa4b2;
+
+  /* Refined semantic status colors on matte obsidian */
+  --status-sim: #e6c687;
+  --status-sim-bg: rgba(230, 198, 135, 0.12);
+  --status-warn: #f0a1ab;
+  --status-warn-bg: rgba(240, 161, 171, 0.12);
+  --status-ok: #94d2bd;
+  --status-ok-bg: rgba(148, 210, 189, 0.12);
+  --status-info: #dce2ea;
+  --status-info-bg: rgba(220, 226, 234, 0.11);
+
+  /* Typography */
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Spacing & Fluid Geometry */
+  --container-max: 1360px;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section-gap: clamp(3.5rem, 6.5vh, 5rem);
+  --radius-sm: 14px;
+  --radius-md: 22px;
+  --radius-lg: 30px;
+  --header-h: 82px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 180ms var(--ease-out);
+  --t-med: 320ms var(--ease-out);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* Calm, Eye-Friendly Daylight Fluid Glass — Soft Porcelain / Ocean Blue / Deep Teal */
+  --bg-void: #eef1f5;
+  --bg-deep: #e4e9f0;
+  --bg-surface: rgba(255, 255, 255, 0.62);
+  --bg-surface-solid: rgba(248, 250, 252, 0.94);
+  --bg-surface-hover: rgba(255, 255, 255, 0.84);
+
+  --border-subtle: rgba(19, 44, 74, 0.2);
+  --border-strong: rgba(19, 72, 115, 0.46);
+  --divider-line: rgba(19, 44, 74, 0.22);
+  --divider-strong: rgba(19, 72, 115, 0.42);
+  --glass-highlight: rgba(255, 255, 255, 0.92);
+  --glass-caustic: rgba(26, 111, 117, 0.1);
+  --glass-blur: blur(22px) saturate(135%) brightness(1.01);
+  --glass-blur-heavy: blur(28px) saturate(145%) brightness(1.02);
+  --glass-shadow:
+    0 18px 42px -24px rgba(23, 33, 51, 0.16),
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 var(--glass-caustic);
+
+  /* Ultra-sharp, high-contrast velvet inks for effortless reading in Light Theme */
+  --text-primary: #070b12;
+  --text-secondary: #1b2636;
+  --text-muted: #374659;
+
+  /* Deep, sharp ocean-slate & forest-teal accents */
+  --accent-electric: #0d3b61;
+  --accent-cyan: #0b4f56;
+  --accent-indigo: #1e3a5f;
+
+  /* Crisp mineral status colors */
+  --status-sim: #78350f;
+  --status-sim-bg: rgba(217, 119, 6, 0.14);
+  --status-warn: #881337;
+  --status-warn-bg: rgba(190, 18, 60, 0.12);
+  --status-ok: #064e3b;
+  --status-ok-bg: rgba(5, 150, 105, 0.13);
+  --status-info: #0d3b61;
+  --status-info-bg: rgba(13, 59, 97, 0.12);
+}

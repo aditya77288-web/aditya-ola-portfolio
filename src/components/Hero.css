@@ -1,0 +1,714 @@
+.hero-stage {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 620px;
+  max-height: 1080px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Soft ambient atmospheric orbs echoing the template lighting in cyan/blue */
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-orb--top-left {
+  top: -120px;
+  left: -120px;
+  width: 460px;
+  height: 460px;
+  background: radial-gradient(
+    circle,
+    rgba(220, 226, 234, 0.1) 0%,
+    rgba(184, 192, 204, 0.04) 44%,
+    transparent 72%
+  );
+}
+
+.hero-orb--right {
+  top: 50%;
+  right: -130px;
+  width: 460px;
+  height: 460px;
+  transform: translateY(-50%);
+  background: radial-gradient(
+    circle,
+    rgba(184, 192, 204, 0.09) 0%,
+    rgba(142, 151, 166, 0.035) 46%,
+    transparent 72%
+  );
+}
+
+/* Centerpiece 3D globe occupying the dramatic heart of the stage */
+.hero-centerpiece {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-center-rim {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  width: min(520px, 78vw);
+  height: min(440px, 68vw);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(220, 226, 234, 0.11) 0%,
+    rgba(184, 192, 204, 0.045) 42%,
+    transparent 70%
+  );
+  z-index: 0;
+}
+
+.hero-centerpiece .cyber-globe {
+  position: relative;
+  z-index: 1;
+  width: min(820px, 96vw);
+  height: min(88svh, 760px);
+}
+
+/* Smooth bottom fade blending the globe stage seamlessly into #040812 */
+.hero-bottom-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22vh;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(6, 6, 8, 0.72) 60%,
+    var(--bg-void) 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Flanking typography matching the template's exact spatial rhythm */
+.hero-flanks {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: calc(var(--header-h) + clamp(2rem, 6vh, 4.2rem));
+  padding-bottom: clamp(4.2rem, 9vh, 6rem);
+  pointer-events: none;
+}
+
+.hero-intro {
+  align-self: flex-start;
+  pointer-events: auto;
+}
+
+.hero-hello {
+  font-family: var(--font-display);
+  font-size: clamp(1.18rem, 1.9vw, 1.72rem);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--accent-cyan);
+  margin-bottom: 0.35rem;
+}
+
+.hero-display-name {
+  font-family: var(--font-display);
+  font-size: clamp(2.65rem, 4.9vw, 4.45rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  text-shadow: 0 2px 10px rgba(3, 7, 18, 0.55);
+}
+
+.hero-display-name span {
+  color: var(--text-primary);
+}
+
+/* Right stacked kinetic role typography */
+.hero-role {
+  align-self: center;
+  text-align: center;
+  pointer-events: auto;
+}
+
+.hero-role-kicker {
+  font-family: var(--font-display);
+  font-size: clamp(1.14rem, 1.85vw, 1.68rem);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--accent-cyan);
+  margin-bottom: 0.25rem;
+}
+
+.hero-role-stack {
+  overflow: hidden;
+  min-height: clamp(4.6rem, 8.5vw, 7.6rem);
+}
+
+.hero-role-frame {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.hero-role-frame.is-rotating {
+  animation: roleSlotIn 520ms var(--ease-out);
+}
+
+.hero-role-top {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.8vw, 3.45rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #dce2ea;
+}
+
+.hero-role-bottom {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.85vw, 2.55rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  text-shadow: 0 2px 10px rgba(3, 7, 18, 0.55);
+}
+
+@keyframes roleSlotIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Signature bottom corner rails: Left vertical socials + Right SUMMARY CTA */
+.hero-rails {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(1.25rem, 3.5vh, 2.4rem);
+  z-index: 6;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.hero-social-rail {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem;
+  border-radius: 999px;
+  background: linear-gradient(
+    155deg,
+    rgba(22, 48, 92, 0.34),
+    rgba(6, 14, 32, 0.24)
+  );
+  border: 1px solid rgba(186, 230, 253, 0.18);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  box-shadow: var(--glass-shadow);
+  pointer-events: auto;
+}
+
+.rail-icon-link {
+  color: rgba(238, 245, 255, 0.78);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  transition: color var(--t-fast), background var(--t-fast),
+    transform var(--t-fast);
+}
+
+.rail-icon-link:hover {
+  color: var(--accent-cyan);
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+.hero-summary-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.62rem 1.2rem;
+  border-radius: 999px;
+  background: linear-gradient(
+    145deg,
+    rgba(22, 48, 92, 0.38),
+    rgba(6, 15, 34, 0.28)
+  );
+  border: 1px solid rgba(186, 230, 253, 0.22);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  box-shadow: var(--glass-shadow);
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: rgba(242, 248, 255, 0.84);
+  transition: border-color var(--t-fast), box-shadow var(--t-fast),
+    transform var(--t-fast);
+}
+
+.hero-summary-btn:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.hero-summary-btn svg {
+  color: var(--text-primary);
+  transition: color var(--t-fast);
+}
+
+.summary-label-track {
+  display: flex;
+  flex-direction: column;
+  height: 1.25em;
+  overflow: hidden;
+  line-height: 1.25em;
+}
+
+.summary-label-track span {
+  transition: transform 260ms var(--ease-out), color var(--t-fast);
+}
+
+.summary-label-track span:last-child {
+  color: var(--accent-cyan);
+}
+
+.hero-summary-btn:hover .summary-label-track span,
+.hero-summary-btn:focus-visible .summary-label-track span {
+  transform: translateY(-100%);
+}
+
+.hero-summary-btn:hover svg {
+  color: var(--accent-cyan);
+}
+
+/* #03 — Synchronized GPU-Only Holographic Scan Calibration (~1.00s)
+   Driven by root `data-intro="waiting" | "running" | "done"` so every component
+   starts on the exact same painted frame with zero clip-path or blur lag. */
+.scan-load-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 120;
+  pointer-events: none;
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    var(--accent-electric) 0%,
+    var(--accent-cyan) 70%,
+    rgba(255, 255, 255, 0.92) 100%
+  );
+}
+
+/* Lightweight GPU shutter sweeping top -> bottom using transform: translate3d ONLY */
+.scan-shutter {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0);
+  opacity: 0;
+  background: linear-gradient(
+    180deg,
+    var(--bg-void) 0%,
+    var(--bg-void) 76%,
+    rgba(6, 6, 8, 0.76) 100%
+  );
+}
+
+.scan-calib-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #8e97a6 25%,
+    #f4f6f9 50%,
+    #8e97a6 75%,
+    transparent 100%
+  );
+  box-shadow: 0 0 12px rgba(220, 226, 234, 0.5);
+}
+
+:root[data-theme="light"] .scan-load-bar {
+  background: linear-gradient(90deg, #134873 0%, #0e5a60 72%, #4a89a8 100%);
+}
+
+:root[data-theme="light"] .scan-shutter {
+  background: linear-gradient(
+    180deg,
+    var(--bg-void) 0%,
+    var(--bg-void) 78%,
+    rgba(238, 241, 245, 0.72) 100%
+  );
+}
+
+:root[data-theme="light"] .scan-calib-line {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(19, 72, 115, 0.72) 25%,
+    rgba(14, 90, 96, 0.92) 50%,
+    rgba(19, 72, 115, 0.72) 75%,
+    transparent 100%
+  );
+  box-shadow: 0 0 10px rgba(19, 72, 115, 0.25);
+}
+
+/* Phase 1: waiting (hold clean initial state while WebGL initializes) */
+:root[data-intro="waiting"] .scan-shutter {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+:root[data-intro="waiting"] .hero-orb,
+:root[data-intro="waiting"] .hero-enter,
+:root[data-intro="waiting"] .hero-enter--delay,
+:root[data-intro="waiting"] .hero-social-beam,
+:root[data-intro="waiting"] .hero-summary-beam {
+  opacity: 0;
+}
+
+:root[data-intro="waiting"] .hero-centerpiece {
+  opacity: 0.25;
+  transform: scale(0.95) translate3d(0, 12px, 0);
+}
+
+/* Phase 2: running (single synchronized GPU-composited timeline) */
+:root[data-intro="running"] .scan-load-bar {
+  opacity: 1;
+  will-change: transform, opacity;
+  animation:
+    scanLoadProgress 640ms cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    scanFadeOut 240ms ease 640ms forwards;
+}
+
+:root[data-intro="running"] .scan-shutter {
+  opacity: 1;
+  will-change: transform, opacity;
+  animation:
+    scanShutterSweep 780ms cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    scanFadeOut 220ms ease 620ms forwards;
+}
+
+:root[data-intro="running"] .hero-orb {
+  will-change: opacity;
+  animation: scanOrbReveal 640ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+:root[data-intro="running"] .hero-centerpiece {
+  will-change: transform, opacity;
+  animation: scanGlobeLift 780ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+:root[data-intro="running"] .hero-enter {
+  will-change: transform, opacity;
+  animation: scanFlankLeft 520ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
+}
+
+:root[data-intro="running"] .hero-enter--delay {
+  will-change: transform, opacity;
+  animation: scanFlankRight 520ms cubic-bezier(0.22, 1, 0.36, 1) 280ms both;
+}
+
+:root[data-intro="running"] .hero-social-beam {
+  will-change: transform, opacity;
+  animation: scanRailLift 420ms cubic-bezier(0.22, 1, 0.36, 1) 460ms both;
+}
+
+:root[data-intro="running"] .hero-summary-beam {
+  will-change: transform, opacity;
+  animation: scanRailLift 420ms cubic-bezier(0.22, 1, 0.36, 1) 540ms both;
+}
+
+/* Phase 3: done (zero lingering styles or will-change) */
+:root[data-intro="done"] .hero-orb,
+:root[data-intro="done"] .hero-centerpiece,
+:root[data-intro="done"] .hero-enter,
+:root[data-intro="done"] .hero-enter--delay,
+:root[data-intro="done"] .hero-social-beam,
+:root[data-intro="done"] .hero-summary-beam {
+  will-change: auto;
+}
+
+@keyframes scanLoadProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes scanShutterSweep {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 102%, 0);
+  }
+}
+
+@keyframes scanFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes scanOrbReveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scanGlobeLift {
+  from {
+    opacity: 0.25;
+    transform: scale(0.95) translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes scanFlankLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-22px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes scanFlankRight {
+  from {
+    opacity: 0;
+    transform: translate3d(22px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes scanRailLift {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scan-load-bar,
+  .scan-shutter {
+    display: none;
+  }
+
+  .hero-orb,
+  .hero-centerpiece,
+  .hero-enter,
+  .hero-enter--delay,
+  .hero-social-beam,
+  .hero-summary-beam {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    will-change: auto;
+  }
+}
+
+/* Summary Modal extras */
+.summary-modal {
+  max-width: 640px;
+}
+
+.summary-stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.85rem;
+  padding: 0.95rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: rgba(10, 22, 44, 0.55);
+}
+
+.summary-stats-row span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.25rem;
+}
+
+.summary-stats-row strong {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Desktop flanking positions matching Moncy's exact Landing.css rhythm */
+@media (min-width: 1025px) {
+  .hero-flanks {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: var(--header-h);
+    padding-bottom: 0;
+  }
+
+  .hero-intro {
+    align-self: center;
+    margin-top: -1rem;
+  }
+
+  .hero-role {
+    align-self: center;
+    text-align: left;
+    margin-top: 0.5rem;
+    min-width: 290px;
+  }
+
+  .hero-social-rail {
+    flex-direction: column;
+    gap: 0.45rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-summary-btn {
+    font-size: 0.88rem;
+    margin-bottom: 0.5rem;
+  }
+}
+
+/* Light theme hero fluid glass overrides */
+:root[data-theme="light"] .hero-orb--top-left {
+  background: radial-gradient(
+    circle,
+    rgba(122, 178, 214, 0.28) 0%,
+    rgba(164, 204, 224, 0.1) 48%,
+    transparent 74%
+  );
+}
+
+:root[data-theme="light"] .hero-orb--right {
+  background: radial-gradient(
+    circle,
+    rgba(116, 191, 188, 0.24) 0%,
+    rgba(154, 172, 216, 0.1) 50%,
+    transparent 75%
+  );
+}
+
+:root[data-theme="light"] .hero-center-rim {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(122, 178, 214, 0.24) 0%,
+    rgba(116, 191, 188, 0.12) 45%,
+    transparent 72%
+  );
+}
+
+:root[data-theme="light"] .hero-display-name,
+:root[data-theme="light"] .hero-role-bottom {
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+:root[data-theme="light"] .hero-display-name span {
+  color: var(--text-primary);
+}
+
+:root[data-theme="light"] .hero-role-top {
+  color: #0d3b61;
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+}
+
+:root[data-theme="light"] .hero-bottom-fade {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(238, 241, 245, 0.78) 62%,
+    var(--bg-void) 100%
+  );
+}
+
+:root[data-theme="light"] .hero-social-rail,
+:root[data-theme="light"] .hero-summary-btn {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.78),
+    rgba(238, 243, 248, 0.62)
+  );
+  border-color: rgba(23, 33, 51, 0.13);
+  color: var(--text-primary);
+}
+
+:root[data-theme="light"] .rail-icon-link {
+  color: var(--text-secondary);
+}
+
+:root[data-theme="light"] .rail-icon-link:hover {
+  color: var(--accent-electric);
+  background: rgba(29, 91, 140, 0.08);
+}
+
+:root[data-theme="light"] .hero-summary-btn svg {
+  color: var(--accent-electric);
+}
+
+:root[data-theme="light"] .summary-stats-row {
+  background: rgba(255, 255, 255, 0.72);
+}

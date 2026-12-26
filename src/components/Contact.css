@@ -1,0 +1,205 @@
+.contact-footer {
+  position: relative;
+  padding-top: clamp(4.5rem, 9vh, 7rem);
+  padding-bottom: clamp(3rem, 6vh, 4.5rem);
+  border-top: 1px solid var(--divider-line);
+  background: linear-gradient(
+    180deg,
+    rgba(14, 15, 19, 0.88) 0%,
+    rgba(9, 10, 13, 0.96) 55%,
+    #060608 100%
+  );
+}
+
+.contact-top {
+  max-width: 760px;
+  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.contact-heading {
+  font-size: clamp(1.9rem, 3.6vw, 2.95rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--divider-line);
+}
+
+.contact-col h3 {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.email-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.contact-main-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: color var(--t-fast);
+}
+
+.contact-main-link:hover {
+  color: var(--accent-cyan);
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.34rem 0.76rem;
+  border-radius: 999px;
+  border: 1px solid rgba(220, 226, 234, 0.18);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.08),
+    rgba(18, 19, 24, 0.86)
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  transition: border-color var(--t-fast), color var(--t-fast);
+}
+
+.copy-btn:hover {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+}
+
+.contact-location {
+  margin-top: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.contact-location svg {
+  color: var(--accent-electric);
+}
+
+.contact-social {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 240px;
+  padding-block: 0.68rem;
+  border-bottom: 1px solid var(--divider-line);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: color var(--t-fast), border-color var(--t-fast),
+    padding-left var(--t-fast);
+}
+
+.contact-social:hover {
+  color: var(--accent-cyan);
+  border-bottom-color: var(--accent-cyan);
+  padding-left: 0.35rem;
+}
+
+.signoff-name {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.signoff-meta {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.signoff-copy {
+  margin-top: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+@media (min-width: 860px) {
+  .contact-grid {
+    grid-template-columns: 1.35fr 0.95fr 1fr;
+    gap: 0;
+  }
+
+  .contact-col {
+    padding-inline: 2rem;
+  }
+
+  .contact-col:first-child {
+    padding-left: 0;
+  }
+
+  .contact-col:last-child {
+    padding-right: 0;
+  }
+
+  .contact-col:not(:first-child) {
+    border-left: 1px solid var(--divider-line);
+  }
+
+  .contact-col--signoff {
+    text-align: right;
+  }
+}
+
+/* Light theme footer overrides */
+:root[data-theme="light"] .contact-footer {
+  border-top-color: rgba(19, 72, 115, 0.26);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.48) 0%,
+    rgba(235, 240, 247, 0.78) 60%,
+    rgba(225, 232, 241, 0.92) 100%
+  );
+}
+
+:root[data-theme="light"] .contact-grid {
+  border-top-color: var(--divider-line);
+}
+
+:root[data-theme="light"] .contact-social {
+  border-bottom-color: var(--divider-line);
+}
+
+:root[data-theme="light"] .contact-social:hover {
+  border-bottom-color: var(--accent-electric);
+  color: var(--accent-electric);
+}
+
+:root[data-theme="light"] .copy-btn {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.92),
+    rgba(238, 242, 247, 0.74)
+  );
+  border-color: var(--border-subtle);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+:root[data-theme="light"] .copy-btn:hover {
+  border-color: var(--accent-electric);
+  color: var(--accent-electric);
+}

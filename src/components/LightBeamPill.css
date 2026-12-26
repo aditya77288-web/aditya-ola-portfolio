@@ -1,0 +1,184 @@
+/* Pure CSS @property rotating light beam border adapted from LightBeamButton */
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes light-beam-spin {
+  from {
+    --beam-angle: 0deg;
+  }
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+.light-beam-pill {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  border-radius: 999px;
+  padding: 1.5px; /* exact thickness of rotating light beam border */
+  overflow: hidden;
+  pointer-events: auto;
+  box-shadow:
+    0 14px 36px -14px rgba(0, 0, 0, 0.85),
+    0 0 18px -6px rgba(220, 226, 234, 0.22);
+  transition: transform 200ms var(--ease-out), box-shadow 260ms var(--ease-out);
+}
+
+.light-beam-pill:hover {
+  transform: scale(1.025);
+  box-shadow:
+    0 18px 42px -14px rgba(0, 0, 0, 0.9),
+    0 0 24px -4px rgba(220, 226, 234, 0.36);
+}
+
+.light-beam-pill:active {
+  transform: scale(0.985);
+}
+
+/* Rotating conic-gradient light beam border */
+.light-beam-pill__ring {
+  position: absolute;
+  inset: -40%;
+  z-index: 0;
+  pointer-events: none;
+  animation: light-beam-spin 2.6s linear infinite;
+}
+
+/* Frosted fluid-glass core sitting inside the 1.5px beam border */
+.light-beam-pill__core {
+  position: absolute;
+  inset: 1.5px;
+  z-index: 1;
+  border-radius: 999px;
+  pointer-events: none;
+  background: linear-gradient(
+    155deg,
+    rgba(22, 23, 28, 0.9),
+    rgba(9, 10, 13, 0.94)
+  );
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+/* Hover top radial shine overlay (from LightBeamButton) */
+.light-beam-pill__shine {
+  position: absolute;
+  inset: 1.5px;
+  z-index: 2;
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 420ms var(--ease-out);
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(220, 226, 234, 0.18) 0%,
+    transparent 65%
+  );
+}
+
+.light-beam-pill:hover .light-beam-pill__shine {
+  opacity: 1;
+}
+
+/* Icon slot — keeps icons crisp above the beam & glass core */
+.light-beam-pill__content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem;
+}
+
+.light-beam-pill.light-beam-button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: rgba(242, 248, 255, 0.9);
+}
+
+.light-beam-pill.light-beam-button .light-beam-button__content {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.62rem 1.2rem;
+}
+
+.light-beam-pill.light-beam-button svg {
+  color: var(--accent-cyan);
+  transition: color var(--t-fast);
+}
+
+.light-beam-pill.light-beam-button:hover .summary-label-track span,
+.light-beam-pill.light-beam-button:focus-visible .summary-label-track span {
+  transform: translateY(-100%);
+}
+
+:root[data-theme="light"] .light-beam-pill.light-beam-button {
+  color: var(--text-primary);
+}
+
+:root[data-theme="light"] .light-beam-pill.light-beam-button svg {
+  color: var(--accent-electric);
+}
+
+@media (min-width: 1025px) {
+  .light-beam-pill.hero-social-beam {
+    margin-bottom: 0.5rem;
+  }
+  .light-beam-pill.hero-social-beam .light-beam-pill__content {
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .light-beam-pill.hero-summary-beam {
+    font-size: 0.88rem;
+    margin-bottom: 0.5rem;
+  }
+}
+
+/* Calm, readable Light Theme frosted pearl adaptation */
+:root[data-theme="light"] .light-beam-pill {
+  box-shadow:
+    0 12px 28px -14px rgba(23, 33, 51, 0.22),
+    0 0 18px -6px rgba(29, 91, 140, 0.26);
+}
+
+:root[data-theme="light"] .light-beam-pill:hover {
+  box-shadow:
+    0 16px 34px -14px rgba(23, 33, 51, 0.28),
+    0 0 24px -4px rgba(26, 111, 117, 0.34);
+}
+
+:root[data-theme="light"] .light-beam-pill__core {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.92),
+    rgba(238, 243, 249, 0.92)
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98);
+}
+
+:root[data-theme="light"] .light-beam-pill__shine {
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(29, 91, 140, 0.14) 0%,
+    transparent 65%
+  );
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .light-beam-pill__ring {
+    animation: none;
+  }
+}
