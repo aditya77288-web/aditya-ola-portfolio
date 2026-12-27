@@ -13,11 +13,42 @@ Serves dist/ locally on an ephemeral port and verifies:
 
 import functools
 import http.server
+import os
+import shutil
 import socketserver
 import threading
 import urllib.request
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+
+try:
+    from playwright.sync_api import sync_playwright
+except ImportError as exc:
+    raise SystemExit(
+        "Python Playwright is required for `npm run test:e2e`.\n"
+        "Install with: pip install -r requirements-e2e.txt && python -m playwright install chromium"
+    ) from exc
+
+
+def find_browser_executable():
+    """Resolve optional CHROME_PATH or system Chrome; otherwise return None to use Playwright Chromium."""
+    env_path = os.environ.get("CHROME_PATH")
+    if env_path and Path(env_path).is_file():
+        return env_path
+    for name in ("google-chrome", "chromium", "chromium-browser", "chrome"):
+        found = shutil.which(name)
+        if found:
+            return found
+    for candidate in (
+        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "/usr/bin/google-chrome",
+        "/usr/bin/chromium",
+        "/usr/bin/chromium-browser",
+    ):
+        if Path(candidate).is_file():
+            return candidate
+    return None
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
@@ -50,11 +81,14 @@ def main():
         print("[PASS] CV PDF endpoint returns HTTP 200 (application/pdf)", flush=True)
 
         with sync_playwright() as p:
-            browser = p.chromium.launch(
-                headless=True,
-                executable_path=r"C:\Program Files\Google\Chrome\Application\chrome.exe",
-                args=["--use-gl=disabled", "--disable-dev-shm-usage"],
-            )
+            exec_path = find_browser_executable()
+            launch_kwargs = {
+                "headless": True,
+                "args": ["--use-gl=disabled", "--disable-dev-shm-usage"],
+            }
+            if exec_path:
+                launch_kwargs["executable_path"] = exec_path
+            browser = p.chromium.launch(**launch_kwargs)
             page = browser.new_context(viewport={"width": 1280, "height": 760}).new_page()
             page.on("pageerror", lambda e: errors.append(str(e)))
             page.goto(f"{base_url}/", wait_until="load", timeout=25000)

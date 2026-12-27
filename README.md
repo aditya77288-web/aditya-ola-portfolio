@@ -25,8 +25,18 @@ npm run dev        # Start local dev server (127.0.0.1:5174)
 npm run build      # Type-check, build production bundle, and run smoke checks
 npm run preview    # Preview dist/ locally (127.0.0.1:4174)
 npm run check      # Run automated smoke checks on dist/, assets, URLs, and SEO files
-npm run test:e2e   # Run desktop Playwright browser-interaction checks against dist/
+npm run test:e2e   # Run desktop Playwright E2E checks locally (requires Python Playwright)
 ```
+
+> **Note:** Vercel production builds execute `npm run build` (`tsc -b && vite build && node scripts/smoke-check.mjs`). The optional desktop browser-interaction suite (`npm run test:e2e`) is run locally and requires Python Playwright:
+>
+> ```bash
+> pip install -r requirements-e2e.txt
+> python -m playwright install chromium   # Optional if Google Chrome is already installed
+> npm run test:e2e
+> ```
+>
+> `scripts/e2e_check.py` auto-detects `CHROME_PATH`, system Chrome/Chromium, or Playwright's bundled Chromium (no hardcoded OS path).
 
 ## Notes on Accuracy & Transparency
 
