@@ -87,7 +87,7 @@ function collectSourceFiles(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) found.push(...collectSourceFiles(full));
-    else if (/\\.(tsx?|css)$/.test(entry.name)) found.push(full);
+    else if (/\.(tsx?|css)$/.test(entry.name)) found.push(full);
   }
   return found;
 }
@@ -96,7 +96,7 @@ const editorResiduePatterns = [
   /PortfolioEditorContext/,
   /usePortfolioEditor/,
   /openEditorTab/,
-  /\\beditMode\\b/,
+  /\beditMode\b/,
   /is-editable-section/,
   /section-edit-badge/,
   /edit-mode-active/,
