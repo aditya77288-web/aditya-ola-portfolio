@@ -2,7 +2,7 @@ import { useCallback, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Award, BookOpen, ExternalLink, Maximize2, ShieldAlert, Users, X } from "lucide-react";
 import { type CertificationItem, type CredentialCategory } from "../data/portfolioData";
-import { usePortfolioEditor } from "../context/PortfolioEditorContext";
+import { usePortfolio } from "../context/PortfolioContext";
 import { useFocusTrap } from "../hooks/useFocusTrap";
 import "./Credentials.css";
 
@@ -17,7 +17,7 @@ const FILTERS: GroupFilter[] = [
 ];
 
 const Credentials = () => {
-  const { state, editMode, openEditorTab } = usePortfolioEditor();
+  const { state } = usePortfolio();
   const [filter, setFilter] = useState<GroupFilter>("All");
   const [showChecklist, setShowChecklist] = useState(false);
   const [lightboxCert, setLightboxCert] = useState<CertificationItem | null>(null);
@@ -35,27 +35,10 @@ const Credentials = () => {
 
   return (
     <section
-      className={`section-block credentials-section ${editMode ? "is-editable-section" : ""}`}
+      className="section-block credentials-section "
       id="credentials"
       aria-labelledby="credentials-heading"
-      onClick={(e) => {
-        if (!editMode) return;
-        if ((e.target as HTMLElement).closest("a, button")) return;
-        openEditorTab("credentials");
-      }}
     >
-      {editMode && (
-        <button
-          type="button"
-          className="section-edit-badge"
-          onClick={(e) => {
-            e.stopPropagation();
-            openEditorTab("credentials");
-          }}
-        >
-          Edit Research &amp; Certs
-        </button>
-      )}
       <div className="shell">
         <div className="section-header">
           <span className="section-kicker">04 / Credentials &amp; Recognition</span>

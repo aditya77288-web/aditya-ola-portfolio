@@ -22,13 +22,13 @@ Personal cybersecurity and technical portfolio built with React 18, TypeScript, 
 ```bash
 npm install        # Install dependencies
 npm run dev        # Start local dev server (127.0.0.1:5174)
-npm run build      # Type-check and build production bundle with code splitting
+npm run build      # Type-check, build production bundle, and run smoke checks
 npm run preview    # Preview dist/ locally (127.0.0.1:4174)
 npm run check      # Run automated smoke checks on dist/, assets, URLs, and SEO files
 ```
 
 ## Notes on Accuracy & Transparency
 
-- Practical TryHackMe rooms (7) are kept strictly separate from formal credentials and recognitions (7).
+- Practical TryHackMe rooms (7) are kept strictly separate from formal credentials and recognitions (8).
 - Original OWASP Juice Shop database-error observations are labelled provisional; basic XSS checks are recorded as not demonstrated.
 - AI-assisted development tools (ChatGPT, Claude, Google AI Studio) are disclosed as engineering workflow aids, not runtime AI features.

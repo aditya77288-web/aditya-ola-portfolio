@@ -17,7 +17,7 @@ import {
   type ProjectItem,
   type ProjectMediaItem,
 } from "../data/portfolioData";
-import { usePortfolioEditor } from "../context/PortfolioEditorContext";
+import { usePortfolio } from "../context/PortfolioContext";
 import { useFocusTrap } from "../hooks/useFocusTrap";
 import "./Projects.css";
 
@@ -114,7 +114,7 @@ function ProjectSchematic({ type }: { type: ProjectItem["schematicType"] }) {
 }
 
 const Projects = () => {
-  const { state, editMode, openEditorTab } = usePortfolioEditor();
+  const { state } = usePortfolio();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [lightboxState, setLightboxState] = useState<{
     title: string;
@@ -157,27 +157,10 @@ const Projects = () => {
 
   return (
     <section
-      className={`section-block projects-section ${editMode ? "is-editable-section" : ""}`}
+      className="section-block projects-section "
       id="projects"
       aria-labelledby="projects-heading"
-      onClick={(e) => {
-        if (!editMode) return;
-        if ((e.target as HTMLElement).closest("a, button")) return;
-        openEditorTab("projects");
-      }}
     >
-      {editMode && (
-        <button
-          type="button"
-          className="section-edit-badge"
-          onClick={(e) => {
-            e.stopPropagation();
-            openEditorTab("projects");
-          }}
-        >
-          Edit Projects
-        </button>
-      )}
       <div className="shell">
         <div className="section-header">
           <span className="section-kicker">Featured Work</span>

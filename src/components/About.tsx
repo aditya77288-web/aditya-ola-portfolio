@@ -3,13 +3,13 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Info, Sparkles } from "lucide-react";
 import { AT_A_GLANCE, PROFILE } from "../data/portfolioData";
-import { usePortfolioEditor } from "../context/PortfolioEditorContext";
+import { usePortfolio } from "../context/PortfolioContext";
 import "./About.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const About = () => {
-  const { state, editMode, openEditorTab } = usePortfolioEditor();
+  const { state } = usePortfolio();
   const spineRef = useRef<HTMLDivElement | null>(null);
   const sectionRef = useRef<HTMLElement | null>(null);
 
@@ -41,28 +41,11 @@ const About = () => {
 
   return (
     <section
-      className={`section-block about-section ${editMode ? "is-editable-section" : ""}`}
+      className="section-block about-section "
       id="about"
       ref={sectionRef}
       aria-labelledby="about-heading"
-      onClick={(e) => {
-        if (!editMode) return;
-        if ((e.target as HTMLElement).closest("a, button")) return;
-        openEditorTab("about");
-      }}
     >
-      {editMode && (
-        <button
-          type="button"
-          className="section-edit-badge"
-          onClick={(e) => {
-            e.stopPropagation();
-            openEditorTab("about");
-          }}
-        >
-          Edit About &amp; Timeline
-        </button>
-      )}
       <div className="shell">
         <div className="glance-grid" aria-label="Portfolio at a glance">
           {AT_A_GLANCE.map((item) => (

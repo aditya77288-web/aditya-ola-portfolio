@@ -35,7 +35,6 @@ if (fs.existsSync(distIndexPath)) {
 }
 
 const portfolioData = fs.readFileSync(path.join(root, "src/data/portfolioData.ts"), "utf8");
-const editorCtx = fs.readFileSync(path.join(root, "src/context/PortfolioEditorContext.tsx"), "utf8");
 const contactTsx = fs.readFileSync(path.join(root, "src/components/Contact.tsx"), "utf8");
 const credsTsx = fs.readFileSync(path.join(root, "src/components/Credentials.tsx"), "utf8");
 const projectsTsx = fs.readFileSync(path.join(root, "src/components/Projects.tsx"), "utf8");
@@ -76,8 +75,41 @@ if (viteCfg.includes("allowedHosts: true") || viteCfg.includes("host: true")) {
   errors.push("Unrestricted host configuration found in vite.config.ts.");
 }
 
-if (fs.existsSync(path.join(root, "src/components/PortfolioEditor.tsx"))) {
-  errors.push("Unused src/components/PortfolioEditor.tsx still present.");
+if (
+  fs.existsSync(path.join(root, "src/context/PortfolioEditorContext.tsx")) ||
+  fs.existsSync(path.join(root, "src/components/PortfolioEditor.tsx"))
+) {
+  errors.push("Obsolete portfolio editor source file is still present.");
+}
+
+function collectSourceFiles(dir) {
+  const found = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) found.push(...collectSourceFiles(full));
+    else if (/\\.(tsx?|css)$/.test(entry.name)) found.push(full);
+  }
+  return found;
+}
+
+const editorResiduePatterns = [
+  /PortfolioEditorContext/,
+  /usePortfolioEditor/,
+  /openEditorTab/,
+  /\\beditMode\\b/,
+  /is-editable-section/,
+  /section-edit-badge/,
+  /edit-mode-active/,
+  /data-edit-label/,
+];
+
+for (const sourcePath of collectSourceFiles(path.join(root, "src"))) {
+  const source = fs.readFileSync(sourcePath, "utf8");
+  for (const pattern of editorResiduePatterns) {
+    if (pattern.test(source)) {
+      errors.push(`Obsolete editor code found in ${path.relative(root, sourcePath)}.`);
+    }
+  }
 }
 
 if (errors.length > 0) {

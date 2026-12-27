@@ -1,12 +1,4 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
+import { createContext, useContext, useEffect, type ReactNode } from "react";
 import {
   CERTIFICATIONS,
   CHECKLIST_PRINCIPLES,
@@ -25,16 +17,6 @@ import {
   type SkillGroup,
   type TimelineEntry,
 } from "../data/portfolioData";
-
-export type EditorTab =
-  | "theme"
-  | "hero"
-  | "about"
-  | "skills"
-  | "projects"
-  | "labs"
-  | "credentials"
-  | "contact";
 
 export interface RolePair {
   top: string;
@@ -223,85 +205,22 @@ export const DEFAULT_PORTFOLIO_STATE: PortfolioState = {
   },
 };
 
-const STORAGE_KEY = "aditya-portfolio-studio-v7";
 
-function loadSavedState(): PortfolioState {
-  if (typeof window === "undefined") return structuredClone(DEFAULT_PORTFOLIO_STATE);
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return structuredClone(DEFAULT_PORTFOLIO_STATE);
-    const parsed = JSON.parse(raw) as Partial<PortfolioState>;
-    return {
-      ...structuredClone(DEFAULT_PORTFOLIO_STATE),
-      ...parsed,
-      style: { ...DEFAULT_PORTFOLIO_STATE.style, ...(parsed.style || {}) },
-      visibility: {
-        ...DEFAULT_PORTFOLIO_STATE.visibility,
-        ...(parsed.visibility || {}),
-      },
-      hero: { ...DEFAULT_PORTFOLIO_STATE.hero, ...(parsed.hero || {}) },
-      profile: { ...DEFAULT_PORTFOLIO_STATE.profile, ...(parsed.profile || {}) },
-      skills: { ...DEFAULT_PORTFOLIO_STATE.skills, ...(parsed.skills || {}) },
-      projects: { ...DEFAULT_PORTFOLIO_STATE.projects, ...(parsed.projects || {}) },
-      labs: { ...DEFAULT_PORTFOLIO_STATE.labs, ...(parsed.labs || {}) },
-      credentials: {
-        ...DEFAULT_PORTFOLIO_STATE.credentials,
-        ...(parsed.credentials || {}),
-      },
-      contact: { ...DEFAULT_PORTFOLIO_STATE.contact, ...(parsed.contact || {}) },
-    };
-  } catch {
-    return structuredClone(DEFAULT_PORTFOLIO_STATE);
-  }
-}
+const PortfolioContext = createContext<{ state: PortfolioState } | null>(null);
 
-interface EditorContextValue {
-  state: PortfolioState;
-  editMode: boolean;
-  activeTab: EditorTab;
-  setEditMode: (open: boolean) => void;
-  openEditorTab: (tab: EditorTab) => void;
-  setActiveTab: (tab: EditorTab) => void;
-  updateState: (updater: (prev: PortfolioState) => PortfolioState) => void;
-  resetSection: (section: EditorTab) => void;
-  resetAll: () => void;
-  exportJson: () => void;
-  importJson: (jsonText: string) => boolean;
-}
-
-const PortfolioEditorContext = createContext<EditorContextValue | null>(null);
-
-export function PortfolioEditorProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<PortfolioState>(loadSavedState);
-  const [editMode, setEditMode] = useState(false);
-  const [activeTab, setActiveTab] = useState<EditorTab>("theme");
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch {
-      // ignore storage quota errors
-    }
-  }, [state]);
+export function PortfolioProvider({ children }: { children: ReactNode }) {
+  const state = DEFAULT_PORTFOLIO_STATE;
 
   useEffect(() => {
     const root = document.documentElement;
     const applyVars = () => {
       const light = root.dataset.theme === "light";
       const s = state.style;
-      root.style.setProperty(
-        "--accent-electric",
-        light ? s.accentLight : s.accentDark
-      );
-      root.style.setProperty(
-        "--accent-cyan",
-        light ? s.secondaryLight : s.secondaryDark
-      );
+      root.style.setProperty("--accent-electric", light ? s.accentLight : s.accentDark);
+      root.style.setProperty("--accent-cyan", light ? s.secondaryLight : s.secondaryDark);
       root.style.setProperty(
         "--glass-blur",
-        `blur(${s.glassBlur}px) saturate(${light ? 118 : 118}%) brightness(${
-          light ? 1.01 : 1.02
-        })`
+        `blur(${s.glassBlur}px) saturate(118%) brightness(${light ? 1.01 : 1.02})`
       );
       root.style.setProperty("--custom-glass-alpha", String(s.glassOpacity));
       root.style.setProperty("--custom-font-scale", String(s.fontScale));
@@ -311,123 +230,22 @@ export function PortfolioEditorProvider({ children }: { children: ReactNode }) {
     };
 
     applyVars();
-    const obs = new MutationObserver(applyVars);
-    obs.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
-    return () => obs.disconnect();
-  }, [state.style]);
-
-  useEffect(() => {
-    document.body.classList.toggle("edit-mode-active", editMode);
-    return () => document.body.classList.remove("edit-mode-active");
-  }, [editMode]);
-
-  const updateState = useCallback(
-    (updater: (prev: PortfolioState) => PortfolioState) => {
-      setState((prev) => updater(prev));
-    },
-    []
-  );
-
-  const openEditorTab = useCallback((tab: EditorTab) => {
-    setActiveTab(tab);
-    setEditMode(true);
+    const observer = new MutationObserver(applyVars);
+    observer.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => observer.disconnect();
   }, []);
-
-  const resetSection = useCallback((section: EditorTab) => {
-    const fresh = structuredClone(DEFAULT_PORTFOLIO_STATE);
-    setState((prev) => {
-      if (section === "theme") {
-        return { ...prev, style: fresh.style, visibility: fresh.visibility };
-      }
-      if (section === "about") {
-        return { ...prev, profile: fresh.profile, timeline: fresh.timeline };
-      }
-      return { ...prev, [section]: fresh[section] };
-    });
-  }, []);
-
-  const resetAll = useCallback(() => {
-    const fresh = structuredClone(DEFAULT_PORTFOLIO_STATE);
-    setState(fresh);
-    try {
-      window.localStorage.removeItem(STORAGE_KEY);
-    } catch {
-      // ignore
-    }
-  }, []);
-
-  const exportJson = useCallback(() => {
-    const blob = new Blob([JSON.stringify(state, null, 2)], {
-      type: "application/json",
-    });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "aditya-ola-portfolio-config.json";
-    a.click();
-    URL.revokeObjectURL(url);
-  }, [state]);
-
-  const importJson = useCallback((jsonText: string) => {
-    try {
-      const parsed = JSON.parse(jsonText) as Partial<PortfolioState>;
-      setState((prev) => ({
-        ...prev,
-        ...parsed,
-        style: { ...prev.style, ...(parsed.style || {}) },
-        visibility: { ...prev.visibility, ...(parsed.visibility || {}) },
-        hero: { ...prev.hero, ...(parsed.hero || {}) },
-        profile: { ...prev.profile, ...(parsed.profile || {}) },
-        skills: { ...prev.skills, ...(parsed.skills || {}) },
-        projects: { ...prev.projects, ...(parsed.projects || {}) },
-        labs: { ...prev.labs, ...(parsed.labs || {}) },
-        credentials: { ...prev.credentials, ...(parsed.credentials || {}) },
-        contact: { ...prev.contact, ...(parsed.contact || {}) },
-      }));
-      return true;
-    } catch {
-      return false;
-    }
-  }, []);
-
-  const value = useMemo<EditorContextValue>(
-    () => ({
-      state,
-      editMode,
-      activeTab,
-      setEditMode,
-      openEditorTab,
-      setActiveTab,
-      updateState,
-      resetSection,
-      resetAll,
-      exportJson,
-      importJson,
-    }),
-    [
-      state,
-      editMode,
-      activeTab,
-      openEditorTab,
-      updateState,
-      resetSection,
-      resetAll,
-      exportJson,
-      importJson,
-    ]
-  );
 
   return (
-    <PortfolioEditorContext.Provider value={value}>
+    <PortfolioContext.Provider value={{ state }}>
       {children}
-    </PortfolioEditorContext.Provider>
+    </PortfolioContext.Provider>
   );
 }
 
-export function usePortfolioEditor() {
-  const ctx = useContext(PortfolioEditorContext);
-  if (!ctx) {
-    throw new Error("usePortfolioEditor must be used inside PortfolioEditorProvider");
+export function usePortfolio() {
+  const context = useContext(PortfolioContext);
+  if (!context) {
+    throw new Error("usePortfolio must be used inside PortfolioProvider");
   }
-  return ctx;
+  return context;
 }

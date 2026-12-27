@@ -12,7 +12,7 @@ import {
   Mail,
   X,
 } from "lucide-react";
-import { usePortfolioEditor } from "../context/PortfolioEditorContext";
+import { usePortfolio } from "../context/PortfolioContext";
 import { useFocusTrap } from "../hooks/useFocusTrap";
 import LightBeamPill, { LightBeamButton } from "./LightBeamPill";
 import "./Hero.css";
@@ -20,7 +20,7 @@ import "./Hero.css";
 const CyberGlobe = lazy(() => import("./CyberGlobe"));
 
 const Hero = () => {
-  const { state, editMode, openEditorTab } = usePortfolioEditor();
+  const { state } = usePortfolio();
   const [roleIndex, setRoleIndex] = useState(0);
   const [hasRotated, setHasRotated] = useState(false);
   const [summaryOpen, setSummaryOpen] = useState(false);
@@ -130,28 +130,10 @@ const Hero = () => {
 
   return (
     <section
-      className={`hero-stage ${editMode ? "is-editable-section" : ""}`}
+      className="hero-stage "
       id="home"
       aria-label="Introduction"
-      data-edit-label="Hero · Click to customize"
-      onClick={(e) => {
-        if (!editMode) return;
-        if ((e.target as HTMLElement).closest("a, button")) return;
-        openEditorTab("hero");
-      }}
     >
-      {editMode && (
-        <button
-          type="button"
-          className="section-edit-badge"
-          onClick={(e) => {
-            e.stopPropagation();
-            openEditorTab("hero");
-          }}
-        >
-          Edit Hero
-        </button>
-      )}
 
       <div className="hero-orb hero-orb--top-left" aria-hidden="true" />
       <div className="hero-orb hero-orb--right" aria-hidden="true" />

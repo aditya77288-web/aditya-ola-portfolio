@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { ArrowUpRight, Check, Copy, Mail, MapPin } from "lucide-react";
-import { usePortfolioEditor } from "../context/PortfolioEditorContext";
+import { usePortfolio } from "../context/PortfolioContext";
 import "./Contact.css";
 
 const Contact = () => {
-  const { state, editMode, openEditorTab } = usePortfolioEditor();
+  const { state } = usePortfolio();
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -19,27 +19,10 @@ const Contact = () => {
 
   return (
     <footer
-      className={`contact-footer ${editMode ? "is-editable-section" : ""}`}
+      className="contact-footer "
       id="contact"
       aria-labelledby="contact-heading"
-      onClick={(e) => {
-        if (!editMode) return;
-        if ((e.target as HTMLElement).closest("a, button")) return;
-        openEditorTab("contact");
-      }}
     >
-      {editMode && (
-        <button
-          type="button"
-          className="section-edit-badge"
-          onClick={(e) => {
-            e.stopPropagation();
-            openEditorTab("contact");
-          }}
-        >
-          Edit Contact &amp; Footer
-        </button>
-      )}
       <div className="shell">
         <div className="contact-top">
           <span className="section-kicker">Contact</span>

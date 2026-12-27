@@ -12,11 +12,11 @@ import CursorSpotlight from "./components/CursorSpotlight";
 import { useSectionTransition } from "./hooks/useSectionTransition";
 import { useScroll3D } from "./hooks/useScroll3D";
 import { useGlobalCardTilt } from "./hooks/useGlobalCardTilt";
-import { usePortfolioEditor } from "./context/PortfolioEditorContext";
+import { usePortfolio } from "./context/PortfolioContext";
 import "./components/TransitionViewport.css";
 
 const App = () => {
-  const { state } = usePortfolioEditor();
+  const { state } = usePortfolio();
   const stageRef = useRef<HTMLDivElement | null>(null);
   const horizonRef = useRef<HTMLDivElement | null>(null);
 

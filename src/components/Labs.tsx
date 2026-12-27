@@ -1,33 +1,16 @@
 import { CheckCircle2, FileWarning, FlaskConical } from "lucide-react";
-import { usePortfolioEditor } from "../context/PortfolioEditorContext";
+import { usePortfolio } from "../context/PortfolioContext";
 import "./Labs.css";
 
 const Labs = () => {
-  const { state, editMode, openEditorTab } = usePortfolioEditor();
+  const { state } = usePortfolio();
 
   return (
     <section
-      className={`section-block labs-section ${editMode ? "is-editable-section" : ""}`}
+      className="section-block labs-section "
       id="labs"
       aria-labelledby="labs-heading"
-      onClick={(e) => {
-        if (!editMode) return;
-        if ((e.target as HTMLElement).closest("a, button")) return;
-        openEditorTab("labs");
-      }}
     >
-      {editMode && (
-        <button
-          type="button"
-          className="section-edit-badge"
-          onClick={(e) => {
-            e.stopPropagation();
-            openEditorTab("labs");
-          }}
-        >
-          Edit Labs
-        </button>
-      )}
       <div className="shell">
         <div className="section-header">
           <span className="section-kicker">Practical Security Labs</span>

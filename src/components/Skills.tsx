@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Cpu, ShieldCheck, Terminal } from "lucide-react";
 import { NINE_SKILL_DISCIPLINES } from "../data/portfolioData";
-import { usePortfolioEditor } from "../context/PortfolioEditorContext";
+import { usePortfolio } from "../context/PortfolioContext";
 import "./Skills.css";
 
 interface SelectedSkill {
@@ -18,7 +18,7 @@ const GROUP_ICONS = {
 };
 
 const Skills = () => {
-  const { state, editMode, openEditorTab } = usePortfolioEditor();
+  const { state } = usePortfolio();
   const groups = state.skills.groups;
   const [activeGroupId, setActiveGroupId] = useState<"security" | "development" | "systems">("security");
   const fallbackGroup = groups[0];
@@ -55,27 +55,10 @@ const Skills = () => {
 
   return (
     <section
-      className={`section-block skills-section ${editMode ? "is-editable-section" : ""}`}
+      className="section-block skills-section "
       id="skills"
       aria-labelledby="skills-heading"
-      onClick={(e) => {
-        if (!editMode) return;
-        if ((e.target as HTMLElement).closest("a, button, .constellation-node, .constellation-hub")) return;
-        openEditorTab("skills");
-      }}
     >
-      {editMode && (
-        <button
-          type="button"
-          className="section-edit-badge"
-          onClick={(e) => {
-            e.stopPropagation();
-            openEditorTab("skills");
-          }}
-        >
-          Edit Skills
-        </button>
-      )}
       <div className="shell">
         <div className="section-header">
           <span className="section-kicker">Technical Profile</span>
