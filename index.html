@@ -3,82 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Aditya Ola — Cybersecurity Graduate | SOC Operations &amp; Application Security</title>
+    <title>Aditya Ola — Cybersecurity &amp; Technical Portfolio</title>
     <meta
       name="description"
-      content="Cybersecurity graduate portfolio of Aditya Ola (B.Tech CS &amp; IT, Chandigarh University, 2026; IELTS 7.0) featuring CyberGuard SOC Lab, Fraud Link Detector, SentinelX, documented credentials, and downloadable CV."
+      content="Cybersecurity and technical portfolio of Aditya Ola — practical learning projects, educational security labs, threat detection, and application security."
     />
-    <meta name="theme-color" content="#060608" />
-    <link rel="canonical" href="https://aditya-ola-portfolio.vercel.app/" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Aditya Ola — Cybersecurity Portfolio" />
-    <meta property="og:url" content="https://aditya-ola-portfolio.vercel.app/" />
-    <meta property="og:title" content="Aditya Ola — Cybersecurity Graduate | SOC Operations &amp; Application Security" />
-    <meta
-      property="og:description"
-      content="Computer Science graduate focused on SOC operations, threat detection, web application security, and defensive engineering. Explore CyberGuard SOC Lab, Fraud Link Detector, and SentinelX."
-    />
-    <meta property="og:image" content="https://aditya-ola-portfolio.vercel.app/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Aditya Ola Cybersecurity Graduate Portfolio preview" />
-
-    <!-- Twitter / X -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Aditya Ola — Cybersecurity Graduate | SOC Operations &amp; Application Security" />
-    <meta
-      name="twitter:description"
-      content="Portfolio featuring CyberGuard SOC Lab, Fraud Link Detector, SentinelX, verified documents, and downloadable CV."
-    />
-    <meta name="twitter:image" content="https://aditya-ola-portfolio.vercel.app/og-image.png" />
-
-    <!-- Structured Data (Schema.org) -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Person",
-            "name": "Aditya Ola",
-            "url": "https://aditya-ola-portfolio.vercel.app/",
-            "email": "mailto:adichoudhary18@gmail.com",
-            "homeLocation": {
-              "@type": "Place",
-              "name": "Chirawa, Rajasthan, India"
-            },
-            "alumniOf": {
-              "@type": "CollegeOrUniversity",
-              "name": "Chandigarh University"
-            },
-            "sameAs": [
-              "https://github.com/aditya77288-web",
-              "https://www.linkedin.com/in/aditya-kumar-0b70b2446"
-            ],
-            "knowsAbout": [
-              "Cybersecurity",
-              "Security Operations Center (SOC)",
-              "Threat Detection",
-              "Web Application Security",
-              "Defensive Engineering"
-            ]
-          },
-          {
-            "@type": "WebSite",
-            "name": "Aditya Ola — Cybersecurity Portfolio",
-            "url": "https://aditya-ola-portfolio.vercel.app/"
-          }
-        ]
-      }
-    </script>
-
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem("aditya-portfolio-theme-v2");
-          var theme = saved === "light" || saved === "dark" ? saved : "dark";
+          var saved = localStorage.getItem("aditya-portfolio-theme");
+          var theme =
+            saved === "light" || saved === "dark"
+              ? saved
+              : window.matchMedia &&
+                window.matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
           document.documentElement.dataset.theme = theme;
         } catch (e) {}
       })();

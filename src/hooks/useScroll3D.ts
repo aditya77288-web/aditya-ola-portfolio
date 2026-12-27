@@ -41,20 +41,20 @@ export function useScroll3D(enabled = true) {
 
         ScrollTrigger.create({
           trigger: containerEl,
-          start: "top 92%",
+          start: "top 94%",
           once: true,
           onEnter: () => {
             gsap.fromTo(
               els,
-              { y: shiftY, scale: scaleMin, opacity: 0 },
+              { y: shiftY, scale: scaleMin, opacity: 0.45 },
               {
                 y: 0,
                 scale: 1,
                 opacity: 1,
-                duration: 0.46,
-                stagger: 0.045,
-                ease: "power3.out",
-                clearProps: "transform,opacity,willChange",
+                duration: 0.38,
+                stagger: 0.032,
+                ease: "power4.out",
+                clearProps: "transform,opacity",
               }
             );
           },
@@ -109,13 +109,13 @@ export function useScroll3D(enabled = true) {
       mm.add(
         "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
         () => {
-          setupTriggers(22, 0.975);
+          setupTriggers(14, 0.99);
         }
       );
       mm.add(
         "(max-width: 767px) and (prefers-reduced-motion: no-preference)",
         () => {
-          setupTriggers(14, 0.985);
+          setupTriggers(10, 0.994);
         }
       );
       const prefersReduced =

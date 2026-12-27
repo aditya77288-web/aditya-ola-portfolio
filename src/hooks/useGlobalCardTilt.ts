@@ -14,8 +14,10 @@ const TILT_SELECTOR = [
 ].join(", ");
 
 /**
- * Single delegated, zero-lag 3D cursor-tilt effect applied across every card box
- * on fine-pointer hover devices (skips touch, reduced-motion, and modal dialogs).
+ * Weighted, luxury-damped 3D cursor tilt with cached bounding rects.
+ * - Zero getBoundingClientRect() layout thrash on every pointermove tick.
+ * - Smooth lerp damping gives cards machined, anodized weight.
+ * - Subtle ±2.2° / ±3.5° angles feel refined and premium rather than bouncy.
  */
 export function useGlobalCardTilt() {
   useEffect(() => {
@@ -28,31 +30,44 @@ export function useGlobalCardTilt() {
     if (!canHover || prefersReduced) return;
 
     let activeCard: HTMLElement | null = null;
+    let activeRect: DOMRect | null = null;
     let rafId = 0;
-    let lastX = 0;
-    let lastY = 0;
 
-    const resetCard = (el: HTMLElement | null) => {
+    let targetRX = 0;
+    let targetRY = 0;
+    let targetLift = 0;
+    let curRX = 0;
+    let curRY = 0;
+    let curLift = 0;
+
+    const clearInline = (el: HTMLElement | null) => {
       if (!el) return;
       el.style.transform = "";
       el.classList.remove("is-tilting");
     };
 
-    const applyTilt = () => {
-      rafId = 0;
-      if (!activeCard) return;
-      const rect = activeCard.getBoundingClientRect();
-      if (rect.width === 0 || rect.height === 0) return;
+    const tick = () => {
+      if (!activeCard) {
+        rafId = 0;
+        return;
+      }
 
-      const x = Math.min(1, Math.max(0, (lastX - rect.left) / rect.width));
-      const y = Math.min(1, Math.max(0, (lastY - rect.top) / rect.height));
-      const maxAngle = rect.width > 420 ? 3.5 : 5.2;
-      const rotateY = (x - 0.5) * maxAngle * 2;
-      const rotateX = (0.5 - y) * maxAngle * 2;
+      const dRX = targetRX - curRX;
+      const dRY = targetRY - curRY;
+      const dL = targetLift - curLift;
 
-      activeCard.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
-      activeCard.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
-      activeCard.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-3px)`;
+      curRX += dRX * 0.2;
+      curRY += dRY * 0.2;
+      curLift += dL * 0.2;
+
+      activeCard.style.transform = `perspective(1000px) rotateX(${curRX.toFixed(2)}deg) rotateY(${curRY.toFixed(2)}deg) translate3d(0, ${curLift.toFixed(2)}px, 0)`;
+
+      if (Math.abs(dRX) < 0.03 && Math.abs(dRY) < 0.03 && Math.abs(dL) < 0.05) {
+        rafId = 0;
+        return;
+      }
+
+      rafId = requestAnimationFrame(tick);
     };
 
     const onPointerMove = (e: PointerEvent) => {
@@ -61,40 +76,62 @@ export function useGlobalCardTilt() {
       if (card?.closest(".modal-backdrop, .studio-drawer")) return;
 
       if (card !== activeCard) {
-        resetCard(activeCard);
+        clearInline(activeCard);
         activeCard = card;
+        curRX = 0;
+        curRY = 0;
+        curLift = 0;
         if (activeCard) {
+          activeRect = activeCard.getBoundingClientRect();
           activeCard.classList.add("is-tilting");
+        } else {
+          activeRect = null;
         }
       }
-      if (!activeCard) return;
-      lastX = e.clientX;
-      lastY = e.clientY;
-      if (!rafId) rafId = requestAnimationFrame(applyTilt);
-    };
 
-    const onWindowLeave = () => {
-      resetCard(activeCard);
-      activeCard = null;
-    };
-
-    const onScroll = () => {
-      if (activeCard) {
-        resetCard(activeCard);
-        activeCard = null;
+      if (!activeCard || !activeRect || activeRect.width === 0 || activeRect.height === 0) {
+        return;
       }
+
+      const x = Math.min(1, Math.max(0, (e.clientX - activeRect.left) / activeRect.width));
+      const y = Math.min(1, Math.max(0, (e.clientY - activeRect.top) / activeRect.height));
+      const maxAngle = activeRect.width > 420 ? 2.2 : 3.5;
+
+      targetRY = (x - 0.5) * maxAngle * 2;
+      targetRX = (0.5 - y) * maxAngle * 2;
+      targetLift = -3;
+
+      activeCard.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
+      activeCard.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
+
+      if (!rafId) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    const release = () => {
+      if (activeCard) {
+        clearInline(activeCard);
+        activeCard = null;
+        activeRect = null;
+      }
+      targetRX = 0;
+      targetRY = 0;
+      targetLift = 0;
     };
 
     document.addEventListener("pointermove", onPointerMove, { passive: true });
-    document.addEventListener("pointerleave", onWindowLeave);
-    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("pointerleave", release);
+    window.addEventListener("scroll", release, { passive: true });
+    window.addEventListener("resize", release, { passive: true });
 
     return () => {
       cancelAnimationFrame(rafId);
-      resetCard(activeCard);
+      clearInline(activeCard);
       document.removeEventListener("pointermove", onPointerMove);
-      document.removeEventListener("pointerleave", onWindowLeave);
-      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("pointerleave", release);
+      window.removeEventListener("scroll", release);
+      window.removeEventListener("resize", release);
     };
   }, []);
 }

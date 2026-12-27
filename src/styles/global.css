@@ -77,15 +77,39 @@ body {
   display: block;
 }
 
+/* Crisp one-frame theme flip (prevents muddy/laggy full-DOM transitions) */
+:root[data-theme-switching] *:not(.dot-toggle):not(.dot-toggle *),
+:root[data-theme-switching] *::before,
+:root[data-theme-switching] *::after {
+  transition: none !important;
+}
+
+/* Tactile luxury press response across interactive controls */
+button,
+.nav-link,
+.rail-icon-link,
+.light-beam-pill,
+.btn-primary,
+.btn-ghost {
+  touch-action: manipulation;
+}
+
+button:active:not(:disabled),
+.rail-icon-link:active,
+.btn-primary:active,
+.btn-ghost:active {
+  transform: scale(0.985);
+}
+
 /* Sitewide GPU cursor spotlight (ambient halo + crisp focal core) */
 .cursor-spotlight-layer {
   position: fixed;
   inset: 0;
-  z-index: 2;
+  z-index: 0;
   pointer-events: none;
   overflow: hidden;
   opacity: 0;
-  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 280ms var(--ease-out);
 }
 
 .cursor-spotlight-layer.is-active {
@@ -98,28 +122,31 @@ body {
   left: 0;
   border-radius: 50%;
   pointer-events: none;
+}
+
+.cursor-spotlight-layer.is-moving .cursor-spotlight {
   will-change: transform;
 }
 
 .cursor-spotlight--ambient {
-  width: 720px;
-  height: 720px;
+  width: 760px;
+  height: 760px;
   background: radial-gradient(
     circle,
-    rgba(220, 226, 234, 0.14) 0%,
-    rgba(184, 192, 204, 0.065) 36%,
+    rgba(220, 226, 234, 0.145) 0%,
+    rgba(184, 192, 204, 0.068) 36%,
     rgba(184, 192, 204, 0.018) 58%,
     transparent 72%
   );
 }
 
 .cursor-spotlight--core {
-  width: 260px;
-  height: 260px;
+  width: 280px;
+  height: 280px;
   background: radial-gradient(
     circle,
-    rgba(244, 246, 249, 0.18) 0%,
-    rgba(220, 226, 234, 0.07) 44%,
+    rgba(244, 246, 249, 0.17) 0%,
+    rgba(220, 226, 234, 0.065) 44%,
     transparent 72%
   );
 }
@@ -160,10 +187,11 @@ body {
 .inspector-card,
 .learning-list li {
   transition:
-    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 340ms var(--ease-out),
     border-color var(--t-fast),
     box-shadow var(--t-fast);
   transform-style: flat;
+  contain: layout paint style;
 }
 
 .glance-card,
@@ -234,8 +262,8 @@ body {
 }
 
 .is-tilting {
+  will-change: transform;
   transition:
-    transform 80ms linear,
     border-color var(--t-fast),
     box-shadow var(--t-fast) !important;
   border-color: var(--border-strong) !important;
@@ -367,8 +395,6 @@ button {
 .fluid-orb {
   position: absolute;
   border-radius: 50%;
-  transform: translateZ(0);
-  will-change: transform;
   opacity: 0.92;
 }
 

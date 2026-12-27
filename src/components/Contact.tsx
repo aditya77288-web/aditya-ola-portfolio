@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { ArrowUpRight, Check, Copy, Download, Mail, MapPin } from "lucide-react";
-import { PROFILE } from "../data/portfolioData";
+import { ArrowUpRight, Check, Copy, Mail, MapPin } from "lucide-react";
 import { usePortfolioEditor } from "../context/PortfolioEditorContext";
 import "./Contact.css";
 
@@ -72,18 +71,6 @@ const Contact = () => {
               <MapPin size={15} aria-hidden="true" />
               {state.profile.location}
             </p>
-
-            <div className="contact-cv-row">
-              <a
-                href={PROFILE.cvUrl}
-                download="Aditya_Ola_Cybersecurity_CV.pdf"
-                className="btn btn-primary btn-compact"
-                aria-label="Download Aditya Ola Cybersecurity CV (PDF)"
-              >
-                <Download size={14} aria-hidden="true" />
-                <span>Download CV (PDF)</span>
-              </a>
-            </div>
           </div>
 
           <div className="contact-col">
@@ -91,7 +78,7 @@ const Contact = () => {
             <a
               href={state.profile.github}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noreferrer"
               className="contact-social"
             >
               <span>GitHub</span>
@@ -100,37 +87,28 @@ const Contact = () => {
             <a
               href={state.profile.linkedin}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noreferrer"
               className="contact-social"
             >
               <span>LinkedIn</span>
               <ArrowUpRight size={17} aria-hidden="true" />
             </a>
             <a
-              href="https://cyberguard-soc-lab-portfolio.vercel.app"
+              href="https://cyberguard-soc-lab-portfolio-git-main-aditya77288-3690.vercel.app"
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noreferrer"
               className="contact-social"
             >
               <span>CyberGuard Live</span>
               <ArrowUpRight size={17} aria-hidden="true" />
             </a>
             <a
-              href="https://fraud-link-detector-phi.vercel.app"
+              href="https://fraud-link-detector-git-main-aditya77288-3690.vercel.app"
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noreferrer"
               className="contact-social"
             >
               <span>Fraud Link Live</span>
-              <ArrowUpRight size={17} aria-hidden="true" />
-            </a>
-            <a
-              href="https://github.com/aditya77288-web/web-application-security-lab"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="contact-social"
-            >
-              <span>SentinelX Repo</span>
               <ArrowUpRight size={17} aria-hidden="true" />
             </a>
           </div>

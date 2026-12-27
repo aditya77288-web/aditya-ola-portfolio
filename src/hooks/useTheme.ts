@@ -19,12 +19,23 @@ export function useTheme() {
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
+    const root = document.documentElement;
+    // Snap theme surfaces crisply in one frame (prevents muddy mid-fade lag)
+    // while keeping the dot-matrix toggle pill animation silky.
+    root.dataset.themeSwitching = "true";
+    root.dataset.theme = theme;
+    void root.offsetHeight;
+    const rafId = requestAnimationFrame(() => {
+      delete root.dataset.themeSwitching;
+    });
+
     try {
       window.localStorage.setItem(STORAGE_KEY, theme);
     } catch {
       // ignore storage errors
     }
+
+    return () => cancelAnimationFrame(rafId);
   }, [theme]);
 
   const toggleTheme = () => {

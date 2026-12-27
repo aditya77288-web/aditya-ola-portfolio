@@ -156,40 +156,37 @@ export function useSectionTransition(
           })
           .fromTo(
             horizonRef.current,
-            { opacity: 0, scaleX: 0.3, y: direction > 0 ? "6vh" : "-6vh" },
-            { opacity: 0.72, scaleX: 1, y: "0vh", duration: 0.16, ease: "power2.out" }
+            { opacity: 0, scaleX: 0.35, y: direction > 0 ? "4vh" : "-4vh" },
+            { opacity: 0.48, scaleX: 1, y: "0vh", duration: 0.14, ease: "power3.out" }
           )
           .to(horizonRef.current, {
             opacity: 0,
-            scaleX: 1.08,
-            duration: 0.24,
+            scaleX: 1.06,
+            duration: 0.2,
             ease: "power2.inOut",
           });
       }
 
-      // Silky 420ms GPU-only settle ONLY on the arriving section's .shell (zero clip, ends 100% flat)
+      // Silky 320ms architectural monograph arrival (zero bounce, never hides content)
       if (targetShell) {
-        gsap.set(targetShell, { willChange: "transform, opacity" });
         activeTweenRef.current = gsap.fromTo(
           targetShell,
           {
-            y: direction * 22,
-            opacity: 0.28,
-            scale: 0.985,
+            y: direction * 14,
+            opacity: 0.68,
           },
           {
             y: 0,
             opacity: 1,
-            scale: 1,
-            duration: 0.42,
-            ease: "power3.out",
+            duration: 0.32,
+            ease: "power4.out",
             onComplete: () => {
-              gsap.set(targetShell, { clearProps: "transform,opacity,willChange" });
+              gsap.set(targetShell, { clearProps: "transform,opacity" });
               activeTweenRef.current = null;
               ScrollTrigger.refresh();
             },
             onInterrupt: () => {
-              gsap.set(targetShell, { clearProps: "transform,opacity,willChange" });
+              gsap.set(targetShell, { clearProps: "transform,opacity" });
               activeTweenRef.current = null;
             },
           }

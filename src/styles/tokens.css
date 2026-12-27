@@ -16,8 +16,8 @@
   --divider-strong: rgba(220, 226, 234, 0.34);
   --glass-highlight: rgba(255, 255, 255, 0.16);
   --glass-caustic: rgba(220, 226, 234, 0.08);
-  --glass-blur: blur(12px) saturate(120%);
-  --glass-blur-heavy: blur(18px) saturate(125%);
+  --glass-blur: blur(10px) saturate(118%);
+  --glass-blur-heavy: blur(14px) saturate(120%);
   --glass-shadow:
     0 20px 46px -22px rgba(0, 0, 0, 0.85),
     inset 0 1px 0 var(--glass-highlight),
@@ -55,10 +55,10 @@
   --radius-lg: 30px;
   --header-h: 82px;
 
-  /* Motion */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --t-fast: 180ms var(--ease-out);
-  --t-med: 320ms var(--ease-out);
+  /* Motion — luxury architectural deceleration */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 160ms var(--ease-out);
+  --t-med: 280ms var(--ease-out);
 }
 
 :root[data-theme="light"] {
@@ -77,8 +77,8 @@
   --divider-strong: rgba(19, 72, 115, 0.42);
   --glass-highlight: rgba(255, 255, 255, 0.92);
   --glass-caustic: rgba(26, 111, 117, 0.1);
-  --glass-blur: blur(22px) saturate(135%) brightness(1.01);
-  --glass-blur-heavy: blur(28px) saturate(145%) brightness(1.02);
+  --glass-blur: blur(10px) saturate(118%) brightness(1.01);
+  --glass-blur-heavy: blur(14px) saturate(122%) brightness(1.01);
   --glass-shadow:
     0 18px 42px -24px rgba(23, 33, 51, 0.16),
     inset 0 1px 0 var(--glass-highlight),

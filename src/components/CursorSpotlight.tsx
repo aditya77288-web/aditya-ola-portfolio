@@ -1,11 +1,9 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Sitewide GPU-composited cursor spotlight.
- * - Moves exclusively via transform: translate3d() inside requestAnimationFrame.
- * - Uses smooth interpolation so the beam glides softly behind cursor movement.
- * - Stops its animation loop automatically once settled (zero idle CPU/GPU cost).
- * - Automatically disabled on touch devices and prefers-reduced-motion: reduce.
+ * Architectural GPU-composited cursor spotlight positioned cleanly behind content
+ * so it illuminates the grid and backdrop without re-blurring fixed glass chrome.
+ * Uses smooth weighted damping and releases will-change automatically when idle.
  */
 const CursorSpotlight = () => {
   const layerRef = useRef<HTMLDivElement | null>(null);
@@ -34,20 +32,21 @@ const CursorSpotlight = () => {
     let visible = false;
 
     const position = (x: number, y: number) => {
-      ambient.style.transform = `translate3d(${(x - 360).toFixed(1)}px, ${(y - 360).toFixed(1)}px, 0)`;
-      core.style.transform = `translate3d(${(x - 130).toFixed(1)}px, ${(y - 130).toFixed(1)}px, 0)`;
+      ambient.style.transform = `translate3d(${(x - 380).toFixed(1)}px, ${(y - 380).toFixed(1)}px, 0)`;
+      core.style.transform = `translate3d(${(x - 140).toFixed(1)}px, ${(y - 140).toFixed(1)}px, 0)`;
     };
 
     const tick = () => {
       const dx = targetX - curX;
       const dy = targetY - curY;
-      curX += dx * 0.18;
-      curY += dy * 0.18;
+      curX += dx * 0.14;
+      curY += dy * 0.14;
 
-      if (Math.abs(dx) < 0.35 && Math.abs(dy) < 0.35) {
+      if (Math.abs(dx) < 0.4 && Math.abs(dy) < 0.4) {
         curX = targetX;
         curY = targetY;
         position(curX, curY);
+        layer.classList.remove("is-moving");
         rafId = 0;
         return;
       }
@@ -67,13 +66,14 @@ const CursorSpotlight = () => {
         layer.classList.add("is-active");
       }
       if (!rafId) {
+        layer.classList.add("is-moving");
         rafId = requestAnimationFrame(tick);
       }
     };
 
     const onPointerLeave = () => {
       visible = false;
-      layer.classList.remove("is-active");
+      layer.classList.remove("is-active", "is-moving");
     };
 
     window.addEventListener("pointermove", onPointerMove, { passive: true });

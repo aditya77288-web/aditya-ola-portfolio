@@ -41,14 +41,6 @@
   line-height: 1.62;
 }
 
-.academic-objective {
-  margin-top: 0.55rem;
-  font-size: 0.96rem;
-  font-weight: 500;
-  color: var(--text-secondary);
-  max-width: 62ch;
-}
-
 .ai-workflow-box {
   margin-top: 1.5rem;
   padding: 1.15rem 1.3rem;

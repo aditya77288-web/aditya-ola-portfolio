@@ -158,11 +158,11 @@ export const DEFAULT_PORTFOLIO_STATE: PortfolioState = {
     firstName: PROFILE.firstName,
     lastName: PROFILE.lastName,
     initials: PROFILE.initials,
-    roleKicker: "Cybersecurity Graduate",
+    roleKicker: "A Cybersecurity",
     rolePairs: [
-      { top: "SOC OPS", bottom: "APP SECURITY" },
-      { top: "DEFENSIVE", bottom: "ENGINEERING" },
-      { top: "URL & THREAT", bottom: "ANALYSIS" },
+      { top: "ENGINEER", bottom: "SOC & THREATS" },
+      { top: "ANALYST", bottom: "APP SECURITY" },
+      { top: "BUILDER", bottom: "URL ANALYSIS" },
     ],
     summaryBtnLabel: "SUMMARY",
   },
@@ -189,7 +189,7 @@ export const DEFAULT_PORTFOLIO_STATE: PortfolioState = {
   },
   projects: {
     heading: "Three Featured Security Projects",
-    lead: "Three completed cybersecurity applications covering SOC operations, suspicious-URL analysis, and web-application security assessment — backed by source repositories, documentation, and latest documented test evidence.",
+    lead: "Three completed cybersecurity applications covering SOC operations, suspicious-URL analysis, and web-application security assessment — each backed by documentation, tests, and source code.",
     items: structuredClone(PROJECTS),
   },
   labs: {
@@ -201,8 +201,8 @@ export const DEFAULT_PORTFOLIO_STATE: PortfolioState = {
     learningAreas: [...PRACTICAL_LEARNING_AREAS],
   },
   credentials: {
-    heading: "7 Documented Credentials & Recognition Records",
-    lead: "Separate records covering formal cybersecurity certifications, Forage virtual job simulations, technical bootcamp training, and university volunteering recognition.",
+    heading: "Certifications, Simulations & Recognition",
+    lead: "All seven documented certificates and recognitions cleanly separated by category — formal cybersecurity certifications, Forage virtual job simulations, technical training, and university recognition.",
     researchDirection: PROPOSED_RESEARCH_DIRECTION,
     researchInterests: [...RESEARCH_INTERESTS],
     certifications: structuredClone(CERTIFICATIONS),
@@ -223,7 +223,7 @@ export const DEFAULT_PORTFOLIO_STATE: PortfolioState = {
   },
 };
 
-const STORAGE_KEY = "aditya-portfolio-studio-v6";
+const STORAGE_KEY = "aditya-portfolio-studio-v5";
 
 function loadSavedState(): PortfolioState {
   if (typeof window === "undefined") return structuredClone(DEFAULT_PORTFOLIO_STATE);
