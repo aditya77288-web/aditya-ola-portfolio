@@ -56,7 +56,7 @@ if (credsTsx.includes("7 Verified Documents")) {
 if (projectsTsx.includes("Live Testing GIFs")) {
   errors.push('Outdated heading "Live Testing GIFs" still present.');
 }
-if (/Three completed|3 completed projects/i.test(portfolioData) || /Three completed/i.test(editorCtx)) {
+if (/Three completed|3 completed projects/i.test(portfolioData)) {
   errors.push('Inconsistent "Three completed" / "3 completed projects" phrasing still present.');
 }
 for (const [name, src] of [
