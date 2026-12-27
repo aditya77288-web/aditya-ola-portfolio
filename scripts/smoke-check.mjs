@@ -75,11 +75,21 @@ if (viteCfg.includes("allowedHosts: true") || viteCfg.includes("host: true")) {
   errors.push("Unrestricted host configuration found in vite.config.ts.");
 }
 
-if (
-  fs.existsSync(path.join(root, "src/context/PortfolioEditorContext.tsx")) ||
-  fs.existsSync(path.join(root, "src/components/PortfolioEditor.tsx"))
-) {
-  errors.push("Obsolete portfolio editor source file is still present.");
+const obsoletePaths = [
+  "src/context/PortfolioEditorContext.tsx",
+  "src/components/PortfolioEditor.tsx",
+  "src/data/portfolio.ts",
+  "src/index.css",
+  "src/utils/urlHeuristics.ts",
+  "src/components/projects",
+  "src/components/sections",
+  "src/components/three",
+  "src/components/ui",
+];
+for (const relPath of obsoletePaths) {
+  if (fs.existsSync(path.join(root, relPath))) {
+    errors.push(`Obsolete legacy source path is still present: ${relPath}`);
+  }
 }
 
 function collectSourceFiles(dir) {
@@ -109,6 +119,9 @@ for (const sourcePath of collectSourceFiles(path.join(root, "src"))) {
     if (pattern.test(source)) {
       errors.push(`Obsolete editor code found in ${path.relative(root, sourcePath)}.`);
     }
+  }
+  if (/\bIELTS\b|Overall\s+7(?:\.0)?/i.test(source)) {
+    errors.push(`IELTS score content must not be included in portfolio source: ${path.relative(root, sourcePath)}.`);
   }
 }
 
