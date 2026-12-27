@@ -112,6 +112,11 @@ for (const sourcePath of collectSourceFiles(path.join(root, "src"))) {
   }
 }
 
+const skillsTsx = fs.readFileSync(path.join(root, "src/components/Skills.tsx"), "utf8");
+if (!skillsTsx.includes('role="tabpanel"') || !credsTsx.includes('role="tabpanel"')) {
+  errors.push('Missing role="tabpanel" in Skills.tsx or Credentials.tsx.');
+}
+
 if (errors.length > 0) {
   console.error("Smoke check FAILED:");
   for (const err of errors) console.error(" -", err);

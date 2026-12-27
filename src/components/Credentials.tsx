@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Award, BookOpen, ExternalLink, Maximize2, ShieldAlert, Users, X } from "lucide-react";
+import { Award, BookOpen, ExternalLink, Maximize2, ShieldAlert, X } from "lucide-react";
 import { type CertificationItem, type CredentialCategory } from "../data/portfolioData";
 import { usePortfolio } from "../context/PortfolioContext";
 import { useFocusTrap } from "../hooks/useFocusTrap";
@@ -82,22 +82,47 @@ const Credentials = () => {
               <h3>Documented Credentials ({visibleCerts.length})</h3>
             </div>
             <div className="filter-pills" role="tablist" aria-label="Filter credentials by category">
-              {FILTERS.map((item) => (
-                <button
-                  key={item}
-                  type="button"
-                  role="tab"
-                  aria-selected={filter === item}
-                  className={`filter-pill ${filter === item ? "is-active" : ""}`}
-                  onClick={() => setFilter(item)}
-                >
-                  {item}
-                </button>
-              ))}
+              {FILTERS.map((item, fi) => {
+                const tabId = `cred-tab-${item.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+                const isActive = filter === item;
+                return (
+                  <button
+                    key={item}
+                    id={tabId}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-controls="credentials-grid-panel"
+                    tabIndex={isActive ? 0 : -1}
+                    className={`filter-pill ${isActive ? "is-active" : ""}`}
+                    onClick={() => setFilter(item)}
+                    onKeyDown={(e) => {
+                      let nextIdx = -1;
+                      if (e.key === "ArrowRight") nextIdx = (fi + 1) % FILTERS.length;
+                      else if (e.key === "ArrowLeft") nextIdx = (fi - 1 + FILTERS.length) % FILTERS.length;
+                      else if (e.key === "Home") nextIdx = 0;
+                      else if (e.key === "End") nextIdx = FILTERS.length - 1;
+                      if (nextIdx === -1) return;
+                      e.preventDefault();
+                      const next = FILTERS[nextIdx];
+                      setFilter(next);
+                      const nextId = `cred-tab-${next.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+                      document.getElementById(nextId)?.focus();
+                    }}
+                  >
+                    {item}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          <div className="certs-grid certs-grid--3col">
+          <div
+            id="credentials-grid-panel"
+            role="tabpanel"
+            aria-labelledby={`cred-tab-${filter.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+            className="certs-grid certs-grid--3col"
+          >
             {visibleCerts.map((cert, idx) => (
               <article className="cert-card glass-panel" key={`${cert.issuer}-${cert.name}-${idx}`}>
                 {cert.imageUrl && (
@@ -161,22 +186,7 @@ const Credentials = () => {
           </p>
         </div>
 
-        <div className="creds-bottom-row">
-          <div className="club-card glass-panel">
-            <div className="club-head">
-              <Users size={18} aria-hidden="true" />
-              <span>Awards &amp; Recognition</span>
-            </div>
-            <h3>{state.credentials.clubTitle}</h3>
-            <p className="club-role">{state.credentials.clubRole}</p>
-            <ul className="club-list">
-              {state.credentials.clubBullets.map((b, i) => (
-                <li key={i}>{b}</li>
-              ))}
-            </ul>
-            <p className="club-note">{state.credentials.clubNote}</p>
-          </div>
-
+        <div className="creds-bottom-row creds-bottom-row--single">
           <div className="accuracy-card glass-panel">
             <button
               type="button"

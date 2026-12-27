@@ -124,21 +124,37 @@ const Skills = () => {
         <div className="constellation-layout">
           <div className="constellation-stage glass-panel">
             <div className="constellation-tabs" role="tablist" aria-label="Skill domains">
-              {groups.map((group) => {
+              {groups.map((group, gi) => {
                 const Icon = GROUP_ICONS[group.id];
                 const isActive = group.id === activeGroupId;
                 return (
                   <button
                     key={group.id}
+                    id={`skill-tab-${group.id}`}
                     role="tab"
                     type="button"
                     aria-selected={isActive}
+                    aria-controls="skill-constellation-panel"
+                    tabIndex={isActive ? 0 : -1}
                     className={`domain-tab ${isActive ? "is-active" : ""}`}
                     onClick={() => {
                       setActiveGroupId(group.id);
                       if (group.skills[0]) {
                         setSelectedName(group.skills[0].name);
                       }
+                    }}
+                    onKeyDown={(e) => {
+                      let nextIdx = -1;
+                      if (e.key === "ArrowRight") nextIdx = (gi + 1) % groups.length;
+                      else if (e.key === "ArrowLeft") nextIdx = (gi - 1 + groups.length) % groups.length;
+                      else if (e.key === "Home") nextIdx = 0;
+                      else if (e.key === "End") nextIdx = groups.length - 1;
+                      if (nextIdx === -1) return;
+                      e.preventDefault();
+                      const next = groups[nextIdx];
+                      setActiveGroupId(next.id);
+                      if (next.skills[0]) setSelectedName(next.skills[0].name);
+                      document.getElementById(`skill-tab-${next.id}`)?.focus();
                     }}
                   >
                     <Icon size={14} aria-hidden="true" />
@@ -148,6 +164,11 @@ const Skills = () => {
               })}
             </div>
 
+            <div
+              id="skill-constellation-panel"
+              role="tabpanel"
+              aria-labelledby={`skill-tab-${activeGroupId}`}
+            >
             <svg
               viewBox="0 0 680 520"
               className="constellation-svg"
@@ -329,6 +350,7 @@ const Skills = () => {
                 {state.hero.initials}
               </text>
             </svg>
+            </div>
           </div>
 
           <div className="skill-inspector">

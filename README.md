@@ -25,6 +25,7 @@ npm run dev        # Start local dev server (127.0.0.1:5174)
 npm run build      # Type-check, build production bundle, and run smoke checks
 npm run preview    # Preview dist/ locally (127.0.0.1:4174)
 npm run check      # Run automated smoke checks on dist/, assets, URLs, and SEO files
+npm run test:e2e   # Run desktop Playwright browser-interaction checks against dist/
 ```
 
 ## Notes on Accuracy & Transparency
