@@ -94,6 +94,13 @@ def main():
             page.goto(f"{base_url}/", wait_until="load", timeout=25000)
             page.wait_for_selector("header.site-header", timeout=15000)
 
+            # 0. The public portfolio must remain read-only (no editor affordances).
+            assert page.get_by_role("button", name="Customize").count() == 0
+            assert page.locator(
+                "[data-edit-label], .is-editable-section, .section-edit-badge, .edit-mode-active"
+            ).count() == 0
+            print("[PASS] No portfolio editor controls or edit-mode markers", flush=True)
+
             # 1. Navigation links
             for sec in ("about", "skills", "projects", "labs", "credentials", "contact"):
                 page.locator(f"nav.desktop-nav a[href='#{sec}']").click()

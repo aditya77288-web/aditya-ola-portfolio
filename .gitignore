@@ -1,21 +1,33 @@
-# Dependencies
+# Node dependencies
 node_modules/
 
-# Build output
+# Build output and TypeScript caches
 dist/
 dist-ssr/
 *.tsbuildinfo
 
-# Deployment & local config
+# Vercel and local environment
 .vercel/
 .env
 .env.*
 !.env.example
 
-# Editor / OS / local tooling
+# Python and test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.coverage
+htmlcov/
+
+# Playwright output
+test-results/
+playwright-report/
+
+# Editors and operating systems
 .impeccable/
 .vscode/
 .DS_Store
 Thumbs.db
 *.log
-.vercel
