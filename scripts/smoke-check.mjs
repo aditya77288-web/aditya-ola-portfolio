@@ -120,7 +120,7 @@ for (const sourcePath of collectSourceFiles(path.join(root, "src"))) {
       errors.push(`Obsolete editor code found in ${path.relative(root, sourcePath)}.`);
     }
   }
-  if (/\\bIELTS\\b|Overall\\s+7(?:\\.0)?/i.test(source)) {
+  if (/\bIELTS\b|Overall\s+7(?:\.0)?/i.test(source)) {
     errors.push(`IELTS score content must not be included in portfolio source: ${path.relative(root, sourcePath)}.`);
   }
 }
