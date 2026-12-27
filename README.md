@@ -103,4 +103,4 @@ docs/              Architecture, testing, and quality notes
 
 ## Deployment
 
-The repository is connected to Vercel. Production builds use `npm run build`; pull requests and feature branches receive the checks configured in `.github/workflows/ci.yml`. No Vercel CLI or paid Vercel feature is required for routine Git-based deployment.
+The repository is connected to Vercel. Production builds use `npm run build`. GitHub Actions validates pushes to `main` and `chore/**` branches, plus pull requests targeting `main`. No Vercel CLI or paid Vercel feature is required for routine Git-based deployment.
