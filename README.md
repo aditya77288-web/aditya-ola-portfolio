@@ -95,6 +95,10 @@ docs/              Architecture, testing, and quality notes
 - AI-assisted development resources (ChatGPT, Claude, and Google AI Studio) are disclosed as workflow aids, not as embedded runtime AI features.
 - The IELTS score is intentionally excluded from the portfolio.
 
+## License
+
+Original source code, scripts, configuration files, and project documentation authored for this repository are available under the scoped MIT license in [LICENSE](LICENSE). The license does **not** cover personal records, the CV, certificates, photographs, logos, trademarks, screenshots, videos, GIFs, or other third-party and media assets in `public/`, except where an individual file carries its own license or permission notice. Review the scope in `LICENSE` before reusing repository material.
+
 ## Documentation
 
 - [Architecture overview](docs/architecture/ARCHITECTURE.md)
