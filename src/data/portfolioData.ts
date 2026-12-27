@@ -19,9 +19,9 @@ export const PROFILE = {
   summary:
     "I am a 2026 Computer Science and IT graduate from Chandigarh University focused on security operations, threat detection, web application security, and defensive software engineering.",
   evidenceHighlights: [
-    "3 completed, documented security applications with source code and repeatable test suites (134 · 361 · 75 tests).",
+    "3 featured, documented security applications (2 completed · 1 active) with source code and repeatable test suites (134 · 361 · 75 tests).",
     "2 deployed live demos (CyberGuard SOC Lab & Fraud Link Detector) plus 1 loopback-first assessment workspace (SentinelX).",
-    "7 credential and recognition records cleanly separated from 7 TryHackMe practical learning rooms.",
+    "8 credential and recognition records cleanly separated from 7 TryHackMe practical learning rooms.",
     "Transparent about simulation defaults, local-only limits, provisional findings, and AI-assisted development workflow.",
   ],
   paragraphs: [
@@ -39,15 +39,15 @@ export const PROFILE = {
 
 export const AT_A_GLANCE = [
   { label: "Profile", value: "B.Tech, Computer Science & IT", detail: "Chandigarh University · 2022–2026" },
-  { label: "Projects", value: "3 completed projects", detail: "Full documentation & GitHub repos" },
-  { label: "Credentials", value: "7 certificates / recognitions", detail: "3 certs · 2 sims · 1 training · 1 award" },
+  { label: "Projects", value: "3 featured applications", detail: "2 completed · 1 active · GitHub repos" },
+  { label: "Credentials", value: "8 certificates / recognitions", detail: "3 certs · 2 sims · 2 training · 1 award" },
   { label: "Live Demos", value: "2 deployed applications", detail: "CyberGuard SOC & Fraud Link Detector" },
 ];
 
 export const PORTFOLIO_HIGHLIGHTS = [
-  "Three completed cybersecurity projects with source repositories and detailed technical documentation.",
+  "Three featured cybersecurity applications with source repositories and detailed technical documentation.",
   "Two deployed applications: CyberGuard SOC Lab and Fraud Link Detector.",
-  "Seven supporting certificates and recognition documents.",
+  "Eight supporting certificates and recognition documents.",
   "Practical learning across SOC workflows, web security, Linux, threat intelligence and security tooling.",
   "A development workflow combining programming frameworks, APIs, security tools and AI-assisted engineering resources.",
 ];
@@ -150,11 +150,11 @@ export const SKILL_GROUPS: SkillGroup[] = [
     skills: [
       {
         name: "TypeScript & JavaScript",
-        context: "React 19 frontends, deterministic analysis engines, and Express ES modules.",
+        context: "React 18 (this portfolio) and React 19 (project apps), deterministic analysis engines, and Express ES modules.",
         projects: ["CyberGuard SOC Lab", "Fraud Link Detector", "SentinelX"],
       },
       {
-        name: "React 19 & Tailwind CSS",
+        name: "React 18/19 & Tailwind CSS",
         context: "Responsive analyst dashboards, interactive workflows, and Vite builds.",
         projects: ["CyberGuard SOC Lab", "Fraud Link Detector"],
       },
@@ -724,6 +724,16 @@ export const CERTIFICATIONS: CertificationItem[] = [
     credentialId: "RMA-2026-BC1-1163",
     detail: "Packet sniffing, Kali Linux, network reconnaissance & web application security.",
     imageUrl: "/certificates/recmeet-ethical-hacking.jpg",
+  },
+  {
+    name: "2-Week AI Bootcamp — Certificate of Completion",
+    issuer: "Ankur Warikoo & ChatGPT",
+    category: "Technical Training",
+    group: "Technical Training",
+    dateLabel: "Held: 1st to 15th December 2026",
+    credentialId: "WB26-05951",
+    detail: "Certificate of Completion for the 2-Week AI Bootcamp organised by Ankur Warikoo and ChatGPT.",
+    imageUrl: "/certificates/ai-bootcamp-ankur-warikoo.jpg",
   },
   {
     name: "Certificate of Appreciation — Two Years of Volunteering",

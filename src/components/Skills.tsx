@@ -97,7 +97,7 @@ const Skills = () => {
               Directly applied inside shipped repositories, tests, or documented lab work.
             </p>
             <div className="discipline-tags">
-              {["React 19", "TypeScript", "Node.js", "Express", "Python", "SQL / SQLite", "Burp Suite", "OWASP ZAP", "Sigma Rules", "MITRE ATT&CK", "Wazuh Integration Path", "Playwright"].map((t) => (
+              {["React 18 & 19", "TypeScript", "Node.js", "Express", "Python", "SQL / SQLite", "Burp Suite", "OWASP ZAP", "Sigma Rules", "MITRE ATT&CK", "Wazuh Integration Path", "Playwright"].map((t) => (
                 <span className="tool-tag" key={t}>{t}</span>
               ))}
             </div>
@@ -231,8 +231,8 @@ const Skills = () => {
                           ? "OWASP ZAP"
                           : skill.name === "TypeScript & JavaScript"
                           ? "TS / JS"
-                          : skill.name === "React 19 & Tailwind CSS"
-                          ? "React 19"
+                          : skill.name === "React 18/19 & Tailwind CSS"
+                          ? "React 18/19"
                           : skill.name === "Node.js & Express"
                           ? "Node / Express"
                           : skill.name === "Git, GitHub & Actions"

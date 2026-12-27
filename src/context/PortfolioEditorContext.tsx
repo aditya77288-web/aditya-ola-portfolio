@@ -189,7 +189,7 @@ export const DEFAULT_PORTFOLIO_STATE: PortfolioState = {
   },
   projects: {
     heading: "Three Featured Security Projects",
-    lead: "Three completed cybersecurity applications covering SOC operations, suspicious-URL analysis, and web-application security assessment — each backed by documentation, tests, and source code.",
+    lead: "Three featured cybersecurity applications covering SOC operations, suspicious-URL analysis, and web-application security assessment — each backed by documentation, tests, and source code.",
     items: structuredClone(PROJECTS),
   },
   labs: {
@@ -202,7 +202,7 @@ export const DEFAULT_PORTFOLIO_STATE: PortfolioState = {
   },
   credentials: {
     heading: "Certifications, Simulations & Recognition",
-    lead: "All seven documented certificates and recognitions cleanly separated by category — formal cybersecurity certifications, Forage virtual job simulations, technical training, and university recognition.",
+    lead: "All eight documented certificates and recognitions cleanly separated by category — formal cybersecurity certifications, Forage virtual job simulations, technical training, and university recognition.",
     researchDirection: PROPOSED_RESEARCH_DIRECTION,
     researchInterests: [...RESEARCH_INTERESTS],
     certifications: structuredClone(CERTIFICATIONS),
@@ -223,7 +223,7 @@ export const DEFAULT_PORTFOLIO_STATE: PortfolioState = {
   },
 };
 
-const STORAGE_KEY = "aditya-portfolio-studio-v6";
+const STORAGE_KEY = "aditya-portfolio-studio-v7";
 
 function loadSavedState(): PortfolioState {
   if (typeof window === "undefined") return structuredClone(DEFAULT_PORTFOLIO_STATE);

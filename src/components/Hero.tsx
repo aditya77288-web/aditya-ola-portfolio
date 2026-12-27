@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   ArrowDownRight,
@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { usePortfolioEditor } from "../context/PortfolioEditorContext";
+import { useFocusTrap } from "../hooks/useFocusTrap";
 import LightBeamPill, { LightBeamButton } from "./LightBeamPill";
 import "./Hero.css";
 
@@ -26,9 +27,25 @@ const Hero = () => {
   const [copied, setCopied] = useState(false);
   const [projectsPulse, setProjectsPulse] = useState(false);
   const [cvDownloaded, setCvDownloaded] = useState(false);
+  const [mountGlobe, setMountGlobe] = useState(false);
   const cvTimerRef = useRef<number | null>(null);
+  const summaryDialogRef = useRef<HTMLDivElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
-  const lastFocusRef = useRef<HTMLElement | null>(null);
+  const closeSummary = useCallback(() => setSummaryOpen(false), []);
+
+  // Defer heavy Three.js globe chunk until after initial Hero paint settles
+  useEffect(() => {
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (win.requestIdleCallback) {
+      const id = win.requestIdleCallback(() => setMountGlobe(true), { timeout: 350 });
+      return () => win.cancelIdleCallback?.(id);
+    }
+    const timer = window.setTimeout(() => setMountGlobe(true), 120);
+    return () => window.clearTimeout(timer);
+  }, []);
   const [scanActive, setScanActive] = useState(() => {
     if (typeof window === "undefined" || !window.matchMedia) return true;
     return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -94,24 +111,10 @@ const Hero = () => {
     return () => window.clearInterval(timer);
   }, [pairs.length]);
 
-  useEffect(() => {
-    if (!summaryOpen) {
-      lastFocusRef.current?.focus();
-      return;
-    }
-    lastFocusRef.current = document.activeElement as HTMLElement | null;
-    closeBtnRef.current?.focus();
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSummaryOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [summaryOpen]);
+  useFocusTrap(summaryOpen, summaryDialogRef, closeSummary, {
+    initialFocusRef: closeBtnRef,
+    lockScroll: true,
+  });
 
   const handleCopy = async () => {
     try {
@@ -184,10 +187,12 @@ const Hero = () => {
             transition: "transform 220ms ease-out",
           }}
         >
-          {state.style.showGlobe && (
+          {state.style.showGlobe && mountGlobe ? (
             <Suspense fallback={<div className="hero-globe-fallback" aria-hidden="true" />}>
               <CyberGlobe />
             </Suspense>
+          ) : (
+            <div className="hero-globe-fallback" aria-hidden="true" />
           )}
         </div>
         <div className="hero-bottom-fade" />
@@ -308,6 +313,7 @@ const Hero = () => {
             onClick={() => setSummaryOpen(false)}
           >
             <div
+              ref={summaryDialogRef}
               className="modal-panel summary-modal glass-panel"
               onClick={(e) => e.stopPropagation()}
             >
@@ -346,7 +352,7 @@ const Hero = () => {
                   </div>
                   <div>
                     <span>Projects</span>
-                    <strong>{state.projects.items.length} Completed</strong>
+                    <strong>{state.projects.items.length} Featured</strong>
                   </div>
                   <div>
                     <span>Credentials</span>

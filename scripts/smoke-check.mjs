@@ -16,6 +16,7 @@ checkExists("public/og-image.png");
 checkExists("public/favicon.svg");
 checkExists("public/sitemap.xml");
 checkExists("public/robots.txt");
+checkExists("src/hooks/useFocusTrap.ts");
 
 if (fs.existsSync(distIndexPath)) {
   const html = fs.readFileSync(distIndexPath, "utf8");
@@ -28,12 +29,18 @@ if (fs.existsSync(distIndexPath)) {
   ]) {
     if (!html.includes(tag)) errors.push(`dist/index.html missing ${tag}`);
   }
+  if (/verified credentials/i.test(html)) {
+    errors.push('dist/index.html still contains overstated "verified credentials".');
+  }
 }
 
 const portfolioData = fs.readFileSync(path.join(root, "src/data/portfolioData.ts"), "utf8");
+const editorCtx = fs.readFileSync(path.join(root, "src/context/PortfolioEditorContext.tsx"), "utf8");
 const contactTsx = fs.readFileSync(path.join(root, "src/components/Contact.tsx"), "utf8");
 const credsTsx = fs.readFileSync(path.join(root, "src/components/Credentials.tsx"), "utf8");
 const projectsTsx = fs.readFileSync(path.join(root, "src/components/Projects.tsx"), "utf8");
+const heroTsx = fs.readFileSync(path.join(root, "src/components/Hero.tsx"), "utf8");
+const navbarTsx = fs.readFileSync(path.join(root, "src/components/Navbar.tsx"), "utf8");
 
 if (portfolioData.includes("-git-main-aditya77288-3690.vercel.app") || contactTsx.includes("-git-main-aditya77288-3690.vercel.app")) {
   errors.push("Stale branch preview URL found (-git-main-aditya77288-3690.vercel.app).");
@@ -50,10 +57,27 @@ if (credsTsx.includes("7 Verified Documents")) {
 if (projectsTsx.includes("Live Testing GIFs")) {
   errors.push('Outdated heading "Live Testing GIFs" still present.');
 }
+if (/Three completed|3 completed projects/i.test(portfolioData) || /Three completed/i.test(editorCtx)) {
+  errors.push('Inconsistent "Three completed" / "3 completed projects" phrasing still present.');
+}
+for (const [name, src] of [
+  ["Hero.tsx", heroTsx],
+  ["Projects.tsx", projectsTsx],
+  ["Credentials.tsx", credsTsx],
+  ["Navbar.tsx", navbarTsx],
+]) {
+  if (!src.includes("useFocusTrap")) {
+    errors.push(`${name} does not wire useFocusTrap.`);
+  }
+}
 
 const viteCfg = fs.readFileSync(path.join(root, "vite.config.ts"), "utf8");
 if (viteCfg.includes("allowedHosts: true") || viteCfg.includes("host: true")) {
   errors.push("Unrestricted host configuration found in vite.config.ts.");
+}
+
+if (fs.existsSync(path.join(root, "src/components/PortfolioEditor.tsx"))) {
+  errors.push("Unused src/components/PortfolioEditor.tsx still present.");
 }
 
 if (errors.length > 0) {

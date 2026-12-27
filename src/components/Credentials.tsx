@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Award, BookOpen, ExternalLink, Maximize2, ShieldAlert, Users, X } from "lucide-react";
 import { type CertificationItem, type CredentialCategory } from "../data/portfolioData";
 import { usePortfolioEditor } from "../context/PortfolioEditorContext";
+import { useFocusTrap } from "../hooks/useFocusTrap";
 import "./Credentials.css";
 
 type GroupFilter = "All" | CredentialCategory;
@@ -20,19 +21,12 @@ const Credentials = () => {
   const [filter, setFilter] = useState<GroupFilter>("All");
   const [showChecklist, setShowChecklist] = useState(false);
   const [lightboxCert, setLightboxCert] = useState<CertificationItem | null>(null);
-  const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const certDialogRef = useRef<HTMLDivElement | null>(null);
+  const closeCertLightbox = useCallback(() => setLightboxCert(null), []);
 
-  useEffect(() => {
-    if (!lightboxCert) {
-      lastTriggerRef.current?.focus();
-      return;
-    }
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setLightboxCert(null);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [lightboxCert]);
+  useFocusTrap(Boolean(lightboxCert), certDialogRef, closeCertLightbox, {
+    lockScroll: true,
+  });
 
   const visibleCerts =
     filter === "All"
@@ -79,7 +73,7 @@ const Credentials = () => {
             </div>
             <span className="status-pill status-pill--info">
               <span className="status-pill-dot" aria-hidden="true" />
-              7 Credentials &amp; Recognitions
+              8 Credentials &amp; Recognitions
             </span>
           </div>
           <blockquote className="research-quote">
@@ -130,7 +124,6 @@ const Credentials = () => {
                     aria-label={`View full certificate: ${cert.name}`}
                     onClick={(e) => {
                       e.stopPropagation();
-                      lastTriggerRef.current = e.currentTarget;
                       setLightboxCert(cert);
                     }}
                   >
@@ -237,6 +230,7 @@ const Credentials = () => {
             onClick={() => setLightboxCert(null)}
           >
             <div
+              ref={certDialogRef}
               className="media-lightbox glass-panel"
               onClick={(e) => e.stopPropagation()}
             >

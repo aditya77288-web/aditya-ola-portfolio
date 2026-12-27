@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { useTheme } from "../hooks/useTheme";
+import { useFocusTrap } from "../hooks/useFocusTrap";
 import { usePortfolioEditor } from "../context/PortfolioEditorContext";
 import DotMatrixThemeToggle from "./DotMatrixThemeToggle";
 import "./Navbar.css";
@@ -12,7 +13,9 @@ const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeId, setActiveId] = useState("home");
   const menuBtnRef = useRef<HTMLButtonElement | null>(null);
+  const mobileDrawerRef = useRef<HTMLDivElement | null>(null);
   const firstMobileLinkRef = useRef<HTMLAnchorElement | null>(null);
+  const closeMobile = useCallback(() => setMobileOpen(false), []);
 
   const navItems = [
     state.visibility.about && { label: "ABOUT", href: "#about" },
@@ -48,23 +51,10 @@ const Navbar = () => {
     return () => observer.disconnect();
   }, [state.visibility]);
 
-  useEffect(() => {
-    document.body.style.overflow = mobileOpen ? "hidden" : "";
-    if (!mobileOpen) return;
-
-    firstMobileLinkRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setMobileOpen(false);
-        menuBtnRef.current?.focus();
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [mobileOpen]);
+  useFocusTrap(mobileOpen, mobileDrawerRef, closeMobile, {
+    initialFocusRef: firstMobileLinkRef,
+    lockScroll: true,
+  });
 
   return (
     <>
@@ -117,6 +107,7 @@ const Navbar = () => {
       {mobileOpen && (
         <div
           id="mobile-drawer"
+          ref={mobileDrawerRef}
           className="mobile-drawer"
           role="dialog"
           aria-modal="true"

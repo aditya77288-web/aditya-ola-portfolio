@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   ArrowUpRight,
@@ -18,6 +18,7 @@ import {
   type ProjectMediaItem,
 } from "../data/portfolioData";
 import { usePortfolioEditor } from "../context/PortfolioEditorContext";
+import { useFocusTrap } from "../hooks/useFocusTrap";
 import "./Projects.css";
 
 function ProjectSchematic({ type }: { type: ProjectItem["schematicType"] }) {
@@ -120,29 +121,23 @@ const Projects = () => {
     items: ProjectMediaItem[];
     index: number;
   } | null>(null);
-  const lastModalTriggerRef = useRef<HTMLElement | null>(null);
+  const projectDialogRef = useRef<HTMLDivElement | null>(null);
+  const lightboxDialogRef = useRef<HTMLDivElement | null>(null);
+  const closeProjectModal = useCallback(() => setSelectedId(null), []);
+  const closeLightbox = useCallback(() => setLightboxState(null), []);
 
   const selected = state.projects.items.find((p) => p.id === selectedId) ?? null;
 
-  useEffect(() => {
-    if (!selectedId) {
-      if (!lightboxState) lastModalTriggerRef.current?.focus();
-      return;
-    }
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelectedId(null);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [selectedId, lightboxState]);
+  useFocusTrap(Boolean(selected && !lightboxState), projectDialogRef, closeProjectModal, {
+    lockScroll: true,
+  });
+  useFocusTrap(Boolean(lightboxState), lightboxDialogRef, closeLightbox, {
+    lockScroll: true,
+  });
 
   useEffect(() => {
-    if (!lightboxState) {
-      lastModalTriggerRef.current?.focus();
-      return;
-    }
+    if (!lightboxState) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setLightboxState(null);
       if (e.key === "ArrowRight") {
         setLightboxState((prev) =>
           prev ? { ...prev, index: (prev.index + 1) % prev.items.length } : null
@@ -258,10 +253,7 @@ const Projects = () => {
                   <button
                     type="button"
                     className="btn btn-primary btn-compact"
-                    onClick={(e) => {
-                      lastModalTriggerRef.current = e.currentTarget;
-                      setSelectedId(project.id);
-                    }}
+                    onClick={() => setSelectedId(project.id)}
                   >
                     <Info size={14} aria-hidden="true" />
                     Scope &amp; Details
@@ -375,6 +367,7 @@ const Projects = () => {
             onClick={() => setSelectedId(null)}
           >
             <div
+              ref={projectDialogRef}
               className="modal-panel glass-panel"
               onClick={(e) => e.stopPropagation()}
             >
@@ -529,6 +522,7 @@ const Projects = () => {
             onClick={() => setLightboxState(null)}
           >
             <div
+              ref={lightboxDialogRef}
               className="media-lightbox glass-panel"
               onClick={(e) => e.stopPropagation()}
             >
