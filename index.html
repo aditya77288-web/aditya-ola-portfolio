@@ -3,22 +3,39 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Aditya Ola — Cybersecurity &amp; Technical Portfolio</title>
+    <title>Aditya Ola — Cybersecurity Graduate &amp; Technical Portfolio</title>
     <meta
       name="description"
-      content="Cybersecurity and technical portfolio of Aditya Ola — practical learning projects, educational security labs, threat detection, and application security."
+      content="Cybersecurity portfolio of Aditya Ola — B.Tech CS &amp; IT graduate (2026) showcasing SOC operations, suspicious-URL analysis, web application security assessment, documented lab evidence, and credentials."
     />
+    <link rel="canonical" href="https://aditya-ola-portfolio.vercel.app/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#060608" />
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://aditya-ola-portfolio.vercel.app/" />
+    <meta property="og:title" content="Aditya Ola — Cybersecurity Graduate Portfolio" />
+    <meta
+      property="og:description"
+      content="Three documented cybersecurity projects (CyberGuard SOC Lab, Fraud Link Detector, SentinelX), practical lab evidence discipline, and verified credentials."
+    />
+    <meta property="og:image" content="https://aditya-ola-portfolio.vercel.app/og-image.png" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Aditya Ola — Cybersecurity Graduate Portfolio" />
+    <meta
+      name="twitter:description"
+      content="SOC workflows, URL/phishing analysis, application security assessment, practical lab records, and credentials."
+    />
+    <meta name="twitter:image" content="https://aditya-ola-portfolio.vercel.app/og-image.png" />
+
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem("aditya-portfolio-theme");
-          var theme =
-            saved === "light" || saved === "dark"
-              ? saved
-              : window.matchMedia &&
-                window.matchMedia("(prefers-color-scheme: light)").matches
-              ? "light"
-              : "dark";
+          var saved = localStorage.getItem("aditya-portfolio-theme-v2");
+          var theme = saved === "light" || saved === "dark" ? saved : "dark";
           document.documentElement.dataset.theme = theme;
         } catch (e) {}
       })();

@@ -140,6 +140,260 @@
   color: var(--text-primary);
 }
 
+/* Primary hero conversion actions (Explore Projects + Download CV) */
+.hero-cta-row {
+  margin-top: 1.05rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  pointer-events: auto;
+}
+
+.hero-cta {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  height: 30px;
+  padding: 0 0.82rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background var(--t-fast),
+    border-color var(--t-fast),
+    border-radius 320ms cubic-bezier(0.34, 1.35, 0.64, 1),
+    color var(--t-fast),
+    box-shadow var(--t-fast),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-cta svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  transition: transform 280ms cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.hero-cta > span {
+  position: relative;
+  z-index: 1;
+}
+
+/* Explore My Projects — compact platinum pill with elastic squeeze on click */
+.hero-cta--primary {
+  background: var(--text-primary);
+  color: var(--bg-void);
+  border: 1px solid var(--text-primary);
+}
+
+.hero-cta--primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px -6px rgba(244, 246, 249, 0.38);
+}
+
+.hero-cta--primary:hover svg {
+  transform: translate(1.5px, 1.5px);
+}
+
+.hero-cta--primary:active {
+  transform: scaleX(1.07) scaleY(0.84);
+  transition-duration: 70ms;
+}
+
+.hero-cta--primary.is-squeezing {
+  animation: heroCtaSqueeze 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes heroCtaSqueeze {
+  0% {
+    transform: scale(1, 1);
+  }
+  26% {
+    transform: scale(1.09, 0.8);
+  }
+  56% {
+    transform: scale(0.95, 1.07);
+  }
+  78% {
+    transform: scale(1.02, 0.97);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+/* Download CV — morphs into a 30x30 emerald checkmark circle on click, then morphs back */
+.hero-cta--ghost {
+  background: rgba(20, 21, 26, 0.72);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+}
+
+.hero-cta--cv {
+  width: 117px;
+  padding: 0;
+  justify-content: center;
+  transition:
+    width 360ms cubic-bezier(0.32, 0.72, 0, 1),
+    background 260ms var(--ease-out),
+    border-color 260ms var(--ease-out),
+    border-radius 360ms cubic-bezier(0.32, 0.72, 0, 1),
+    color 260ms var(--ease-out),
+    box-shadow 260ms var(--ease-out),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-cta--ghost::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    110deg,
+    rgba(220, 226, 234, 0.08) 0%,
+    rgba(244, 246, 249, 0.24) 50%,
+    rgba(220, 226, 234, 0.08) 100%
+  );
+  transform: translate3d(-102%, 0, 0) skewX(-18deg);
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-cta--ghost:hover:not(.is-downloaded) {
+  border-color: var(--text-primary);
+  background: rgba(220, 226, 234, 0.16);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px -6px rgba(220, 226, 234, 0.24);
+}
+
+.hero-cta--ghost:hover:not(.is-downloaded)::before {
+  transform: translate3d(102%, 0, 0) skewX(-18deg);
+}
+
+.hero-cta--ghost:hover:not(.is-downloaded) .cv-morph-idle svg {
+  transform: translateY(1.5px);
+}
+
+.hero-cta--ghost:active:not(.is-downloaded) {
+  transform: scale(0.94);
+}
+
+.cv-morph-idle {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 160ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cv-morph-check {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: scale(0.55);
+  pointer-events: none;
+  transition:
+    opacity 180ms ease,
+    transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cv-morph-check svg {
+  width: 15px;
+  height: 15px;
+}
+
+.cv-morph-check path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 280ms cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+}
+
+.hero-cta--cv.is-downloaded {
+  width: 30px;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.2);
+  border-color: #34d399;
+  color: #6ee7b7;
+  box-shadow: 0 0 18px -4px rgba(16, 185, 129, 0.55);
+}
+
+.hero-cta--cv.is-downloaded::before {
+  opacity: 0;
+}
+
+.hero-cta--cv.is-downloaded .cv-morph-idle {
+  opacity: 0;
+  transform: scale(0.6);
+  pointer-events: none;
+}
+
+.hero-cta--cv.is-downloaded .cv-morph-check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hero-cta--cv.is-downloaded .cv-morph-check path {
+  stroke-dashoffset: 0;
+}
+
+:root[data-theme="light"] .hero-cta--cv.is-downloaded {
+  background: #059669;
+  border-color: #047857;
+  color: #ffffff;
+  box-shadow: 0 6px 16px -6px rgba(5, 150, 105, 0.55);
+}
+
+:root[data-theme="light"] .hero-cta--primary {
+  background: #0d3b61;
+  border-color: #0d3b61;
+  color: #f8fafc;
+}
+
+:root[data-theme="light"] .hero-cta--ghost {
+  background: rgba(255, 255, 255, 0.88);
+  color: #070b12;
+  border-color: rgba(13, 59, 97, 0.34);
+}
+
+:root[data-theme="light"] .hero-cta--ghost:hover {
+  border-color: #0d3b61;
+  background: rgba(13, 59, 97, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-cta,
+  .hero-cta::before,
+  .hero-cta svg {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.hero-globe-fallback {
+  width: min(56vw, 440px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(220, 226, 234, 0.12);
+  background: radial-gradient(circle, rgba(220, 226, 234, 0.05), transparent 68%);
+}
+
 /* Right stacked kinetic role typography */
 .hero-role {
   align-self: center;

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { useTheme } from "../hooks/useTheme";
 import { usePortfolioEditor } from "../context/PortfolioEditorContext";
@@ -11,6 +11,8 @@ const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeId, setActiveId] = useState("home");
+  const menuBtnRef = useRef<HTMLButtonElement | null>(null);
+  const firstMobileLinkRef = useRef<HTMLAnchorElement | null>(null);
 
   const navItems = [
     state.visibility.about && { label: "ABOUT", href: "#about" },
@@ -48,8 +50,19 @@ const Navbar = () => {
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
+    if (!mobileOpen) return;
+
+    firstMobileLinkRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMobileOpen(false);
+        menuBtnRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
     };
   }, [mobileOpen]);
 
@@ -87,10 +100,12 @@ const Navbar = () => {
             <DotMatrixThemeToggle theme={theme} onToggle={toggleTheme} />
 
             <button
+              ref={menuBtnRef}
               type="button"
               className="mobile-menu-btn"
               aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileOpen}
+              aria-controls="mobile-drawer"
               onClick={() => setMobileOpen((prev) => !prev)}
             >
               {mobileOpen ? <X size={20} /> : <Menu size={20} />}
@@ -101,17 +116,22 @@ const Navbar = () => {
 
       {mobileOpen && (
         <div
+          id="mobile-drawer"
           className="mobile-drawer"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
         >
           <ul>
-            {navItems.map((item) => (
+            {navItems.map((item, idx) => (
               <li key={item.href}>
                 <a
+                  ref={idx === 0 ? firstMobileLinkRef : undefined}
                   href={item.href}
-                  onClick={() => setMobileOpen(false)}
+                  onClick={() => {
+                    setMobileOpen(false);
+                    menuBtnRef.current?.focus();
+                  }}
                   className={activeId === item.href.slice(1) ? "is-active" : ""}
                 >
                   {item.label}

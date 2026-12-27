@@ -1,9 +1,11 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
+  ArrowDownRight,
   ArrowUpRight,
   Check,
   Copy,
+  Download,
   FileText,
   Github,
   Linkedin,
@@ -11,9 +13,10 @@ import {
   X,
 } from "lucide-react";
 import { usePortfolioEditor } from "../context/PortfolioEditorContext";
-import CyberGlobe from "./CyberGlobe";
 import LightBeamPill, { LightBeamButton } from "./LightBeamPill";
 import "./Hero.css";
+
+const CyberGlobe = lazy(() => import("./CyberGlobe"));
 
 const Hero = () => {
   const { state, editMode, openEditorTab } = usePortfolioEditor();
@@ -21,6 +24,11 @@ const Hero = () => {
   const [hasRotated, setHasRotated] = useState(false);
   const [summaryOpen, setSummaryOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [projectsPulse, setProjectsPulse] = useState(false);
+  const [cvDownloaded, setCvDownloaded] = useState(false);
+  const cvTimerRef = useRef<number | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const lastFocusRef = useRef<HTMLElement | null>(null);
   const [scanActive, setScanActive] = useState(() => {
     if (typeof window === "undefined" || !window.matchMedia) return true;
     return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -65,6 +73,7 @@ const Hero = () => {
       cancelAnimationFrame(raf2);
       window.clearTimeout(safetyTimer);
       window.clearTimeout(doneTimer);
+      if (cvTimerRef.current) window.clearTimeout(cvTimerRef.current);
     };
   }, []);
 
@@ -86,12 +95,22 @@ const Hero = () => {
   }, [pairs.length]);
 
   useEffect(() => {
-    if (!summaryOpen) return;
+    if (!summaryOpen) {
+      lastFocusRef.current?.focus();
+      return;
+    }
+    lastFocusRef.current = document.activeElement as HTMLElement | null;
+    closeBtnRef.current?.focus();
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setSummaryOpen(false);
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
   }, [summaryOpen]);
 
   const handleCopy = async () => {
@@ -165,7 +184,11 @@ const Hero = () => {
             transition: "transform 220ms ease-out",
           }}
         >
-          {state.style.showGlobe && <CyberGlobe />}
+          {state.style.showGlobe && (
+            <Suspense fallback={<div className="hero-globe-fallback" aria-hidden="true" />}>
+              <CyberGlobe />
+            </Suspense>
+          )}
         </div>
         <div className="hero-bottom-fade" />
       </div>
@@ -178,6 +201,44 @@ const Hero = () => {
             <br />
             <span>{state.hero.lastName}</span>
           </h1>
+          <div className="hero-cta-row">
+            <a
+              href="#projects"
+              className={`hero-cta hero-cta--primary ${projectsPulse ? "is-squeezing" : ""}`}
+              onClick={() => {
+                setProjectsPulse(false);
+                requestAnimationFrame(() => setProjectsPulse(true));
+              }}
+              onAnimationEnd={() => setProjectsPulse(false)}
+            >
+              <span>Explore My Projects</span>
+              <ArrowDownRight size={12} aria-hidden="true" />
+            </a>
+            <a
+              href="/cv/Aditya_Ola_Cybersecurity_CV.pdf"
+              download="Aditya_Ola_Cybersecurity_CV.pdf"
+              className={`hero-cta hero-cta--ghost hero-cta--cv ${cvDownloaded ? "is-downloaded" : ""}`}
+              aria-label={cvDownloaded ? "CV downloaded" : "Download CV"}
+              onClick={() => {
+                if (cvTimerRef.current) window.clearTimeout(cvTimerRef.current);
+                setCvDownloaded(true);
+                cvTimerRef.current = window.setTimeout(() => {
+                  setCvDownloaded(false);
+                  cvTimerRef.current = null;
+                }, 1750);
+              }}
+            >
+              <span className="cv-morph-idle" aria-hidden={cvDownloaded}>
+                <Download size={12} aria-hidden="true" />
+                <span>Download CV</span>
+              </span>
+              <span className="cv-morph-check" aria-hidden={!cvDownloaded}>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1" />
+                </svg>
+              </span>
+            </a>
+          </div>
         </div>
 
         <div className="hero-role hero-enter hero-enter--delay">
@@ -262,6 +323,7 @@ const Hero = () => {
                   </p>
                 </div>
                 <button
+                  ref={closeBtnRef}
                   type="button"
                   className="modal-close"
                   aria-label="Close summary"
@@ -335,6 +397,14 @@ const Hero = () => {
                   {copied ? <Check size={14} /> : <Copy size={14} />}
                   {copied ? "Email Copied" : "Copy Email"}
                 </button>
+                <a
+                  href="/cv/Aditya_Ola_Cybersecurity_CV.pdf"
+                  download="Aditya_Ola_Cybersecurity_CV.pdf"
+                  className="btn btn-ghost btn-compact"
+                >
+                  <Download size={14} aria-hidden="true" />
+                  Download CV
+                </a>
                 <a
                   href={state.profile.github}
                   target="_blank"

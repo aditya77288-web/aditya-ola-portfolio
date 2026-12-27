@@ -136,7 +136,7 @@ export const DEFAULT_PORTFOLIO_STATE: PortfolioState = {
     accentLight: "#0d3b61",
     secondaryDark: "#dce2ea",
     secondaryLight: "#0b4f56",
-    glassBlur: 14,
+    glassBlur: 10,
     glassOpacity: 0.88,
     fontScale: 1,
     globeScale: 1,
@@ -158,11 +158,11 @@ export const DEFAULT_PORTFOLIO_STATE: PortfolioState = {
     firstName: PROFILE.firstName,
     lastName: PROFILE.lastName,
     initials: PROFILE.initials,
-    roleKicker: "A Cybersecurity",
+    roleKicker: "Cybersecurity Graduate",
     rolePairs: [
-      { top: "ENGINEER", bottom: "SOC & THREATS" },
-      { top: "ANALYST", bottom: "APP SECURITY" },
-      { top: "BUILDER", bottom: "URL ANALYSIS" },
+      { top: "SOC ANALYST", bottom: "SIM + WAZUH PATH" },
+      { top: "APPLICATION", bottom: "SECURITY" },
+      { top: "SECURITY", bottom: "ENGINEERING" },
     ],
     summaryBtnLabel: "SUMMARY",
   },
@@ -223,7 +223,7 @@ export const DEFAULT_PORTFOLIO_STATE: PortfolioState = {
   },
 };
 
-const STORAGE_KEY = "aditya-portfolio-studio-v5";
+const STORAGE_KEY = "aditya-portfolio-studio-v6";
 
 function loadSavedState(): PortfolioState {
   if (typeof window === "undefined") return structuredClone(DEFAULT_PORTFOLIO_STATE);
@@ -299,8 +299,8 @@ export function PortfolioEditorProvider({ children }: { children: ReactNode }) {
       );
       root.style.setProperty(
         "--glass-blur",
-        `blur(${s.glassBlur}px) saturate(${light ? 140 : 165}%) brightness(${
-          light ? 1.01 : 1.06
+        `blur(${s.glassBlur}px) saturate(${light ? 118 : 118}%) brightness(${
+          light ? 1.01 : 1.02
         })`
       );
       root.style.setProperty("--custom-glass-alpha", String(s.glassOpacity));

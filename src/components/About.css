@@ -88,6 +88,35 @@
   max-width: 60ch;
 }
 
+.about-evidence-list {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+  max-width: 62ch;
+}
+
+.about-evidence-list li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.about-evidence-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62rem;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+}
+
 .about-subcopy {
   margin-top: 1.25rem;
   font-size: 1rem;

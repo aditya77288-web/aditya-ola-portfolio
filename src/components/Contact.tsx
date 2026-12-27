@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUpRight, Check, Copy, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Download, Mail, MapPin } from "lucide-react";
 import { usePortfolioEditor } from "../context/PortfolioEditorContext";
 import "./Contact.css";
 
@@ -71,6 +71,15 @@ const Contact = () => {
               <MapPin size={15} aria-hidden="true" />
               {state.profile.location}
             </p>
+            <a
+              href="/cv/Aditya_Ola_Cybersecurity_CV.pdf"
+              download="Aditya_Ola_Cybersecurity_CV.pdf"
+              className="btn btn-primary btn-compact"
+              style={{ marginTop: "1rem", display: "inline-flex" }}
+            >
+              <Download size={14} aria-hidden="true" />
+              <span>Download My CV (PDF)</span>
+            </a>
           </div>
 
           <div className="contact-col">
@@ -94,7 +103,7 @@ const Contact = () => {
               <ArrowUpRight size={17} aria-hidden="true" />
             </a>
             <a
-              href="https://cyberguard-soc-lab-portfolio-git-main-aditya77288-3690.vercel.app"
+              href="https://cyberguard-soc-lab-portfolio.vercel.app"
               target="_blank"
               rel="noreferrer"
               className="contact-social"
@@ -103,7 +112,7 @@ const Contact = () => {
               <ArrowUpRight size={17} aria-hidden="true" />
             </a>
             <a
-              href="https://fraud-link-detector-git-main-aditya77288-3690.vercel.app"
+              href="https://fraud-link-detector-phi.vercel.app"
               target="_blank"
               rel="noreferrer"
               className="contact-social"

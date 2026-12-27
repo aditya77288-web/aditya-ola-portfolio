@@ -85,11 +85,12 @@ const About = () => {
 
           <div className="about-narrative-copy">
             <p className="about-statement">{state.profile.summary}</p>
-            {PROFILE.paragraphs.map((para, idx) => (
-              <p className="about-subcopy" key={idx}>
-                {para}
-              </p>
-            ))}
+            <ul className="about-evidence-list" aria-label="Key evidence highlights">
+              {PROFILE.evidenceHighlights.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+            <p className="about-subcopy">{PROFILE.paragraphs[0]}</p>
 
             <div className="ai-workflow-box glass-panel">
               <div className="ai-workflow-head">

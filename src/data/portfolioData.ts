@@ -9,7 +9,7 @@ export const PROFILE = {
     "Computer Science and IT graduate focused on cybersecurity, secure software development, security operations and practical application engineering.",
   purpose:
     "A consolidated record of practical engineering work and cybersecurity learning, organised for academic review, professional opportunities and technical discussion.",
-  roles: ["SOC & THREATS", "APP SECURITY", "URL ANALYSIS"],
+  roles: ["SOC ANALYST", "APP SECURITY", "SECURITY ENG"],
   location: "Chirawa, Rajasthan, India",
   email: "adichoudhary18@gmail.com",
   github: "https://github.com/aditya77288-web",
@@ -17,7 +17,13 @@ export const PROFILE = {
   linkedin: "https://www.linkedin.com/in/aditya-kumar-0b70b2446",
   linkedinLabel: "linkedin.com/in/aditya-kumar-0b70b2446",
   summary:
-    "I am a 2026 Computer Science and IT graduate from Chandigarh University, interested in developing a deeper understanding of cybersecurity and its practical applications. My technical interests span security operations, threat detection, network security, web application security, vulnerability assessment, incident response and security automation.",
+    "I am a 2026 Computer Science and IT graduate from Chandigarh University focused on security operations, threat detection, web application security, and defensive software engineering.",
+  evidenceHighlights: [
+    "3 completed, documented security applications with source code and repeatable test suites (134 · 361 · 75 tests).",
+    "2 deployed live demos (CyberGuard SOC Lab & Fraud Link Detector) plus 1 loopback-first assessment workspace (SentinelX).",
+    "7 credential and recognition records cleanly separated from 7 TryHackMe practical learning rooms.",
+    "Transparent about simulation defaults, local-only limits, provisional findings, and AI-assisted development workflow.",
+  ],
   paragraphs: [
     "My independent project work is centred on building and documenting practical security-oriented applications. CyberGuard SOC Lab brings together analyst workflows for security events, detection logic and incident management. Fraud Link Detector applies layered URL analysis, domain reconnaissance and defensive network controls to suspicious-link investigation. SentinelX organises application-security assessments through structured findings, evidence integrity, remediation tracking and reporting.",
     "I use modern AI-assisted engineering resources alongside conventional development technologies. Large Language Model assistants and AI development environments support research, planning, code analysis, debugging and refinement, while implementation decisions, integration work and verification remain part of the engineering process.",
@@ -390,14 +396,14 @@ export const PROJECTS: ProjectItem[] = [
     number: "01",
     title: "CyberGuard SOC Lab",
     subtitle: "SOC Workflows, Threat Detection & Incident Management",
-    badge: "Completed · Sim + Live Path",
+    badge: "Default: Sim · Wazuh Path",
     badgeTone: "simulation",
     schematicType: "soc",
     repoUrl: "https://github.com/aditya77288-web/cyberguard-soc-lab-portfolio",
-    liveUrl: "https://cyberguard-soc-lab-portfolio-git-main-aditya77288-3690.vercel.app",
+    liveUrl: "https://cyberguard-soc-lab-portfolio.vercel.app",
     demoGif: "/projects/cyberguard-demo.gif",
     media: [
-      { src: "/projects/cyberguard-demo.gif", caption: "Live Testing Walkthrough (Animated GIF)", kind: "gif" },
+      { src: "/projects/cyberguard-demo.gif", caption: "Recorded Walkthrough — Default Synthetic Simulation (Animated GIF)", kind: "gif" },
       { src: "/projects/cyberguard-01-dashboard.jpg", caption: "SOC Operations Floor & Overview Dashboard", kind: "image" },
       { src: "/projects/cyberguard-02-alerts.jpg", caption: "Security Alerts Queue & Triage Workflow", kind: "image" },
       { src: "/projects/cyberguard-03-sigma.jpg", caption: "Sigma-Style Detection Rules & Local Evaluation", kind: "image" },
@@ -434,7 +440,7 @@ export const PROJECTS: ProjectItem[] = [
     testingEvidence:
       "Repository includes automated tests, TypeScript checks, production build workflows, an application threat model, and a reproducible analyst walkthrough following a synthetic PowerShell investigation from alert triage to incident reporting.",
     operatingModel:
-      "Simulation Mode provides reproducible synthetic events, alerts and data sources. An optional Live SOC Mode integration path supports read-only access to a configured Wazuh Indexer through authenticated server-side endpoints when credentials are configured.",
+      "Synthetic telemetry (Simulation Mode) is the default — no external SIEM is required to explore the platform. An optional read-only Live SOC Mode integration path connects to a Wazuh Indexer only when configured with server-side credentials.",
     outcome:
       "Cohesive SOC workflow environment with ten integrated modules, reusable investigation records, rule-based detection demonstrations, incident documentation and a clear operating-mode model.",
     limitation:
@@ -445,14 +451,14 @@ export const PROJECTS: ProjectItem[] = [
     number: "02",
     title: "Fraud Link Detector",
     subtitle: "Suspicious URL Analysis, Domain Recon & Defensive Controls",
-    badge: "Completed · 361 CI Tests",
+    badge: "Active · 361-Test Baseline",
     badgeTone: "indicator",
     schematicType: "url",
     repoUrl: "https://github.com/aditya77288-web/fraud-link-detector",
-    liveUrl: "https://fraud-link-detector-git-main-aditya77288-3690.vercel.app",
+    liveUrl: "https://fraud-link-detector-phi.vercel.app",
     demoGif: "/projects/fraud-demo.gif",
     media: [
-      { src: "/projects/fraud-demo.gif", caption: "Live URL Analysis Walkthrough (Animated GIF)", kind: "gif" },
+      { src: "/projects/fraud-demo.gif", caption: "Recorded URL Analysis Walkthrough (Animated GIF)", kind: "gif" },
       { src: "/projects/fraud-01-dashboard.jpg", caption: "URL Inspector & Risk Overview Dashboard", kind: "image" },
       { src: "/projects/fraud-02-scan.jpg", caption: "Deterministic Heuristic Scan Results", kind: "image" },
       { src: "/projects/fraud-03-dns-rdap.jpg", caption: "DNS & RDAP Domain Reconnaissance", kind: "image" },
@@ -487,7 +493,7 @@ export const PROJECTS: ProjectItem[] = [
     contribution:
       "Engineered browser-side heuristics, lookalike-domain checks, bounded DNS/RDAP lookups, SSRF & DNS-rebinding safeguards, sensitive URL redaction, threat-feed adapters and automated tests.",
     testingEvidence:
-      "Main-branch CI records 361 automated tests across 16 specifications (parsing, scoring, lookalike domains, DNS/RDAP, redirects, SSRF, screenshot validation, API correlation), plus TypeScript checks, build validation, dependency auditing, smoke tests, and a 60-URL safe evaluation dataset.",
+      "Merged main-branch baseline documents 361 automated tests across 16 specifications (parsing, scoring, lookalike domains, DNS/RDAP, redirects, SSRF, screenshot validation, API correlation), plus TypeScript checks, build validation, dependency auditing, smoke tests, and a 60-URL safe evaluation dataset. Repository remains actively developed.",
     operatingModel:
       "Local URL analysis works without external API keys. External Safe Browsing lookups and cloud screenshots use server-side credentials when configured; unavailable or unconfigured providers are clearly communicated rather than treated as safe.",
     outcome:
@@ -506,7 +512,7 @@ export const PROJECTS: ProjectItem[] = [
     repoUrl: "https://github.com/aditya77288-web/web-application-security-lab",
     demoGif: "/projects/sentinelx-demo.gif",
     media: [
-      { src: "/projects/sentinelx-demo.gif", caption: "Assessment & Evidence Walkthrough (Animated GIF)", kind: "gif" },
+      { src: "/projects/sentinelx-demo.gif", caption: "Recorded Local Workspace Walkthrough (Animated GIF)", kind: "gif" },
       { src: "/projects/sentinelx-01-dashboard.jpg", caption: "SentinelX Executive Dashboard", kind: "image" },
       { src: "/projects/sentinelx-02-evidence.jpg", caption: "Evidence Vault with SHA-256 Digest Checks", kind: "image" },
       { src: "/projects/sentinelx-03-retesting.jpg", caption: "Retesting Centre & Gated Verified Fixed Flow", kind: "image" },

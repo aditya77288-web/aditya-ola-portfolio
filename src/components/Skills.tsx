@@ -85,6 +85,59 @@ const Skills = () => {
           <p className="section-lead">{state.skills.lead}</p>
         </div>
 
+        <div className="skill-tiers-grid" aria-label="Skill evidence classification">
+          <article className="skill-tier-card glass-panel skill-tier-card--demo">
+            <div className="skill-tier-head">
+              <span className="status-pill status-pill--ok">
+                <span className="status-pill-dot" aria-hidden="true" />
+                Demonstrated in Projects
+              </span>
+            </div>
+            <p className="skill-tier-note">
+              Directly applied inside shipped repositories, tests, or documented lab work.
+            </p>
+            <div className="discipline-tags">
+              {["React 19", "TypeScript", "Node.js", "Express", "Python", "SQL / SQLite", "Burp Suite", "OWASP ZAP", "Sigma Rules", "MITRE ATT&CK", "Wazuh Integration Path", "Playwright"].map((t) => (
+                <span className="tool-tag" key={t}>{t}</span>
+              ))}
+            </div>
+          </article>
+
+          <article className="skill-tier-card glass-panel">
+            <div className="skill-tier-head">
+              <span className="status-pill status-pill--info">
+                <span className="status-pill-dot" aria-hidden="true" />
+                Foundational Knowledge
+              </span>
+            </div>
+            <p className="skill-tier-note">
+              Coursework, guided TryHackMe rooms, and core security concepts.
+            </p>
+            <div className="discipline-tags">
+              {["TCP/IP & OSI", "DNS / HTTP(S)", "Linux & Kali CLI", "Windows Security", "CIA Triad & IAM", "OWASP Top 10", "Vulnerability Assessment", "Wireshark & Nmap"].map((t) => (
+                <span className="tool-tag" key={t}>{t}</span>
+              ))}
+            </div>
+          </article>
+
+          <article className="skill-tier-card glass-panel">
+            <div className="skill-tier-head">
+              <span className="status-pill status-pill--simulation">
+                <span className="status-pill-dot" aria-hidden="true" />
+                Areas of Interest
+              </span>
+            </div>
+            <p className="skill-tier-note">
+              Emerging topics being explored — not yet backed by equivalent project evidence.
+            </p>
+            <div className="discipline-tags">
+              {["Cloud Security", "Zero Trust Architecture", "LLM Security", "ML Threat Detection", "Container Security", "DevSecOps"].map((t) => (
+                <span className="tool-tag" key={t}>{t}</span>
+              ))}
+            </div>
+          </article>
+        </div>
+
         <div className="constellation-layout">
           <div className="constellation-stage glass-panel">
             <div className="constellation-tabs" role="tablist" aria-label="Skill domains">

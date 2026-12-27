@@ -132,14 +132,18 @@
   color: var(--accent-electric);
 }
 
+/* Always keep the social rail stacked vertically across every viewport size */
+.light-beam-pill.hero-social-beam {
+  margin-bottom: 0.5rem;
+}
+
+.light-beam-pill.hero-social-beam .light-beam-pill__content {
+  flex-direction: column;
+  gap: 0.42rem;
+  padding: 0.38rem;
+}
+
 @media (min-width: 1025px) {
-  .light-beam-pill.hero-social-beam {
-    margin-bottom: 0.5rem;
-  }
-  .light-beam-pill.hero-social-beam .light-beam-pill__content {
-    flex-direction: column;
-    gap: 0.45rem;
-  }
   .light-beam-pill.hero-summary-beam {
     font-size: 0.88rem;
     margin-bottom: 0.5rem;

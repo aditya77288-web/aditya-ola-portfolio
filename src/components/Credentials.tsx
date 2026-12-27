@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Award, BookOpen, ExternalLink, Maximize2, ShieldAlert, Users, X } from "lucide-react";
 import { type CertificationItem, type CredentialCategory } from "../data/portfolioData";
@@ -20,9 +20,13 @@ const Credentials = () => {
   const [filter, setFilter] = useState<GroupFilter>("All");
   const [showChecklist, setShowChecklist] = useState(false);
   const [lightboxCert, setLightboxCert] = useState<CertificationItem | null>(null);
+  const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
-    if (!lightboxCert) return;
+    if (!lightboxCert) {
+      lastTriggerRef.current?.focus();
+      return;
+    }
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setLightboxCert(null);
     };
@@ -75,7 +79,7 @@ const Credentials = () => {
             </div>
             <span className="status-pill status-pill--info">
               <span className="status-pill-dot" aria-hidden="true" />
-              7 Verified Documents
+              7 Credentials &amp; Recognitions
             </span>
           </div>
           <blockquote className="research-quote">
@@ -126,6 +130,7 @@ const Credentials = () => {
                     aria-label={`View full certificate: ${cert.name}`}
                     onClick={(e) => {
                       e.stopPropagation();
+                      lastTriggerRef.current = e.currentTarget;
                       setLightboxCert(cert);
                     }}
                   >

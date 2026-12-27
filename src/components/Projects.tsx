@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   ArrowUpRight,
@@ -120,11 +120,27 @@ const Projects = () => {
     items: ProjectMediaItem[];
     index: number;
   } | null>(null);
+  const lastModalTriggerRef = useRef<HTMLElement | null>(null);
 
   const selected = state.projects.items.find((p) => p.id === selectedId) ?? null;
 
   useEffect(() => {
-    if (!lightboxState) return;
+    if (!selectedId) {
+      if (!lightboxState) lastModalTriggerRef.current?.focus();
+      return;
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedId(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selectedId, lightboxState]);
+
+  useEffect(() => {
+    if (!lightboxState) {
+      lastModalTriggerRef.current?.focus();
+      return;
+    }
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setLightboxState(null);
       if (e.key === "ArrowRight") {
@@ -242,7 +258,10 @@ const Projects = () => {
                   <button
                     type="button"
                     className="btn btn-primary btn-compact"
-                    onClick={() => setSelectedId(project.id)}
+                    onClick={(e) => {
+                      lastModalTriggerRef.current = e.currentTarget;
+                      setSelectedId(project.id);
+                    }}
                   >
                     <Info size={14} aria-hidden="true" />
                     Scope &amp; Details
@@ -279,11 +298,12 @@ const Projects = () => {
         </div>
         <div className="project-demos-block">
           <div className="project-demos-head">
-            <span className="section-kicker">Performed Walkthroughs</span>
-            <h3>Live Testing GIFs</h3>
+            <span className="section-kicker">Project Demonstrations</span>
+            <h3>Recorded Project Walkthroughs</h3>
             <p>
-              Recorded walkthroughs from all three repositories. Click any GIF
-              or project screenshot to open the full-resolution gallery.
+              Recorded walkthroughs from all three repositories. Note: CyberGuard
+              defaults to synthetic simulation telemetry and SentinelX runs as a
+              local-only workspace. Click any walkthrough or screenshot for full resolution.
             </p>
           </div>
           <div className="project-demos-grid">
